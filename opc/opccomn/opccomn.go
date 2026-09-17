@@ -6,24 +6,9 @@ package opccomn
 import (
 	"context"
 	"fmt"
-	"strings"
-	"unicode/utf16"
 
-	dcerpc "github.com/oiweiwei/go-msrpc/dcerpc"
-	uuid "github.com/oiweiwei/go-msrpc/midl/uuid"
-	dcom "github.com/oiweiwei/go-msrpc/msrpc/dcom"
-	ndr "github.com/oiweiwei/go-msrpc/ndr"
-)
-
-var (
-	_ = context.Background
-	_ = fmt.Errorf
-	_ = utf16.Encode
-	_ = strings.TrimPrefix
-	_ = ndr.ZeroString
-	_ = (*uuid.UUID)(nil)
-	_ = (*dcerpc.SyntaxID)(nil)
-	_ = dcom.GoPackage
+	"github.com/oiweiwei/go-msrpc/msrpc/dcom"
+	"github.com/oiweiwei/go-msrpc/ndr"
 )
 
 var (
@@ -50,6 +35,9 @@ func (o *ServerList) xxx_PreparePayload(ctx context.Context) error {
 }
 
 func (o *ServerList) NDRSizeInfo() []uint64 {
+	if o == nil {
+		o = &ServerList{}
+	}
 	dimSize1 := uint64(o.DataCount)
 	return []uint64{
 		dimSize1,
@@ -144,6 +132,9 @@ func (o *Common) xxx_PreparePayload(ctx context.Context) error {
 }
 
 func (o *Common) NDRSizeInfo() []uint64 {
+	if o == nil {
+		o = &Common{}
+	}
 	dimSize1 := uint64(o.DataCount)
 	return []uint64{
 		dimSize1,
@@ -238,6 +229,9 @@ func (o *Shutdown) xxx_PreparePayload(ctx context.Context) error {
 }
 
 func (o *Shutdown) NDRSizeInfo() []uint64 {
+	if o == nil {
+		o = &Shutdown{}
+	}
 	dimSize1 := uint64(o.DataCount)
 	return []uint64{
 		dimSize1,

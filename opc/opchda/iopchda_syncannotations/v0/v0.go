@@ -5,30 +5,14 @@ package iopchda_syncannotations
 import (
 	"context"
 	"fmt"
-	"strings"
-	"unicode/utf16"
 
-	dcerpc "github.com/oiweiwei/go-msrpc/dcerpc"
-	uuid "github.com/oiweiwei/go-msrpc/midl/uuid"
-	dcom "github.com/oiweiwei/go-msrpc/msrpc/dcom"
+	"github.com/oiweiwei/go-msrpc/dcerpc"
+	"github.com/oiweiwei/go-msrpc/midl/uuid"
+	"github.com/oiweiwei/go-msrpc/msrpc/dcom"
 	iunknown "github.com/oiweiwei/go-msrpc/msrpc/dcom/iunknown/v0"
-	dtyp "github.com/oiweiwei/go-msrpc/msrpc/dtyp"
-	ndr "github.com/oiweiwei/go-msrpc/ndr"
-	opchda "github.com/oiweiwei/go-opcda/opc/opchda"
-)
-
-var (
-	_ = context.Background
-	_ = fmt.Errorf
-	_ = utf16.Encode
-	_ = strings.TrimPrefix
-	_ = ndr.ZeroString
-	_ = (*uuid.UUID)(nil)
-	_ = (*dcerpc.SyntaxID)(nil)
-	_ = dcom.GoPackage
-	_ = iunknown.GoPackage
-	_ = opchda.GoPackage
-	_ = dtyp.GoPackage
+	"github.com/oiweiwei/go-msrpc/msrpc/dtyp"
+	"github.com/oiweiwei/go-msrpc/ndr"
+	"github.com/oiweiwei/go-opcda/opc/opchda"
 )
 
 var (
@@ -800,7 +784,18 @@ func (o *xxx_ReadOperation) UnmarshalNDRResponse(ctx context.Context, w ndr.Read
 			}
 			return nil
 		})
-		_s_ppAnnotationValues := func(ptr interface{}) { o.AnnotationValues = *ptr.(*[]*opchda.Annotation) }
+		_s_ppAnnotationValues := func(ptr any) {
+			switch ptr := ptr.(type) {
+			case *[]*opchda.Annotation:
+				if ptr == nil {
+					o.AnnotationValues = nil
+				} else {
+					o.AnnotationValues = *ptr
+				}
+			default:
+				w.SetErr(fmt.Errorf("invalid pointer type %T for field o.AnnotationValues", ptr))
+			}
+		}
 		if err := w.ReadPointer(&o.AnnotationValues, _s_ppAnnotationValues, _ptr_ppAnnotationValues); err != nil {
 			return err
 		}
@@ -831,7 +826,18 @@ func (o *xxx_ReadOperation) UnmarshalNDRResponse(ctx context.Context, w ndr.Read
 			}
 			return nil
 		})
-		_s_ppErrors := func(ptr interface{}) { o.Errors = *ptr.(*[]int32) }
+		_s_ppErrors := func(ptr any) {
+			switch ptr := ptr.(type) {
+			case *[]int32:
+				if ptr == nil {
+					o.Errors = nil
+				} else {
+					o.Errors = *ptr
+				}
+			default:
+				w.SetErr(fmt.Errorf("invalid pointer type %T for field o.Errors", ptr))
+			}
+		}
 		if err := w.ReadPointer(&o.Errors, _s_ppErrors, _ptr_ppErrors); err != nil {
 			return err
 		}
@@ -1330,7 +1336,18 @@ func (o *xxx_InsertOperation) UnmarshalNDRResponse(ctx context.Context, w ndr.Re
 			}
 			return nil
 		})
-		_s_ppErrors := func(ptr interface{}) { o.Errors = *ptr.(*[]int32) }
+		_s_ppErrors := func(ptr any) {
+			switch ptr := ptr.(type) {
+			case *[]int32:
+				if ptr == nil {
+					o.Errors = nil
+				} else {
+					o.Errors = *ptr
+				}
+			default:
+				w.SetErr(fmt.Errorf("invalid pointer type %T for field o.Errors", ptr))
+			}
+		}
 		if err := w.ReadPointer(&o.Errors, _s_ppErrors, _ptr_ppErrors); err != nil {
 			return err
 		}

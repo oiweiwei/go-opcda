@@ -5,30 +5,14 @@ package iopchda_browser
 import (
 	"context"
 	"fmt"
-	"strings"
-	"unicode/utf16"
 
-	dcerpc "github.com/oiweiwei/go-msrpc/dcerpc"
-	uuid "github.com/oiweiwei/go-msrpc/midl/uuid"
-	dcom "github.com/oiweiwei/go-msrpc/msrpc/dcom"
+	"github.com/oiweiwei/go-msrpc/dcerpc"
+	"github.com/oiweiwei/go-msrpc/midl/uuid"
+	"github.com/oiweiwei/go-msrpc/msrpc/dcom"
 	iunknown "github.com/oiweiwei/go-msrpc/msrpc/dcom/iunknown/v0"
-	urlmon "github.com/oiweiwei/go-msrpc/msrpc/dcom/urlmon"
-	ndr "github.com/oiweiwei/go-msrpc/ndr"
-	opchda "github.com/oiweiwei/go-opcda/opc/opchda"
-)
-
-var (
-	_ = context.Background
-	_ = fmt.Errorf
-	_ = utf16.Encode
-	_ = strings.TrimPrefix
-	_ = ndr.ZeroString
-	_ = (*uuid.UUID)(nil)
-	_ = (*dcerpc.SyntaxID)(nil)
-	_ = dcom.GoPackage
-	_ = iunknown.GoPackage
-	_ = opchda.GoPackage
-	_ = urlmon.GoPackage
+	"github.com/oiweiwei/go-msrpc/msrpc/dcom/urlmon"
+	"github.com/oiweiwei/go-msrpc/ndr"
+	"github.com/oiweiwei/go-opcda/opc/opchda"
 )
 
 var (
@@ -367,7 +351,18 @@ func (o *xxx_GetEnumOperation) UnmarshalNDRResponse(ctx context.Context, w ndr.R
 			}
 			return nil
 		})
-		_s_ppIEnumString := func(ptr interface{}) { o.IEnumString = *ptr.(**urlmon.EnumString) }
+		_s_ppIEnumString := func(ptr any) {
+			switch ptr := ptr.(type) {
+			case **urlmon.EnumString:
+				if ptr == nil {
+					o.IEnumString = nil
+				} else {
+					o.IEnumString = *ptr
+				}
+			default:
+				w.SetErr(fmt.Errorf("invalid pointer type %T for field o.IEnumString", ptr))
+			}
+		}
 		if err := w.ReadPointer(&o.IEnumString, _s_ppIEnumString, _ptr_ppIEnumString); err != nil {
 			return err
 		}
@@ -868,7 +863,18 @@ func (o *xxx_GetItemIDOperation) UnmarshalNDRResponse(ctx context.Context, w ndr
 			}
 			return nil
 		})
-		_s_pszItemID := func(ptr interface{}) { o.ItemID = *ptr.(*string) }
+		_s_pszItemID := func(ptr any) {
+			switch ptr := ptr.(type) {
+			case *string:
+				if ptr == nil {
+					o.ItemID = ""
+				} else {
+					o.ItemID = *ptr
+				}
+			default:
+				w.SetErr(fmt.Errorf("invalid pointer type %T for field o.ItemID", ptr))
+			}
+		}
 		if err := w.ReadPointer(&o.ItemID, _s_pszItemID, _ptr_pszItemID); err != nil {
 			return err
 		}
@@ -1118,7 +1124,18 @@ func (o *xxx_GetBranchPositionOperation) UnmarshalNDRResponse(ctx context.Contex
 			}
 			return nil
 		})
-		_s_pszBranchPos := func(ptr interface{}) { o.BranchPosition = *ptr.(*string) }
+		_s_pszBranchPos := func(ptr any) {
+			switch ptr := ptr.(type) {
+			case *string:
+				if ptr == nil {
+					o.BranchPosition = ""
+				} else {
+					o.BranchPosition = *ptr
+				}
+			default:
+				w.SetErr(fmt.Errorf("invalid pointer type %T for field o.BranchPosition", ptr))
+			}
+		}
 		if err := w.ReadPointer(&o.BranchPosition, _s_pszBranchPos, _ptr_pszBranchPos); err != nil {
 			return err
 		}

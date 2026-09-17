@@ -5,26 +5,12 @@ package iopccommon
 import (
 	"context"
 	"fmt"
-	"strings"
-	"unicode/utf16"
 
-	dcerpc "github.com/oiweiwei/go-msrpc/dcerpc"
-	uuid "github.com/oiweiwei/go-msrpc/midl/uuid"
-	dcom "github.com/oiweiwei/go-msrpc/msrpc/dcom"
+	"github.com/oiweiwei/go-msrpc/dcerpc"
+	"github.com/oiweiwei/go-msrpc/midl/uuid"
+	"github.com/oiweiwei/go-msrpc/msrpc/dcom"
 	iunknown "github.com/oiweiwei/go-msrpc/msrpc/dcom/iunknown/v0"
-	ndr "github.com/oiweiwei/go-msrpc/ndr"
-)
-
-var (
-	_ = context.Background
-	_ = fmt.Errorf
-	_ = utf16.Encode
-	_ = strings.TrimPrefix
-	_ = ndr.ZeroString
-	_ = (*uuid.UUID)(nil)
-	_ = (*dcerpc.SyntaxID)(nil)
-	_ = dcom.GoPackage
-	_ = iunknown.GoPackage
+	"github.com/oiweiwei/go-msrpc/ndr"
 )
 
 var (
@@ -855,7 +841,18 @@ func (o *xxx_QueryAvailableLocaleIDsOperation) UnmarshalNDRResponse(ctx context.
 			}
 			return nil
 		})
-		_s_pdwLcid := func(ptr interface{}) { o.LCID = *ptr.(*[]uint32) }
+		_s_pdwLcid := func(ptr any) {
+			switch ptr := ptr.(type) {
+			case *[]uint32:
+				if ptr == nil {
+					o.LCID = nil
+				} else {
+					o.LCID = *ptr
+				}
+			default:
+				w.SetErr(fmt.Errorf("invalid pointer type %T for field o.LCID", ptr))
+			}
+		}
 		if err := w.ReadPointer(&o.LCID, _s_pdwLcid, _ptr_pdwLcid); err != nil {
 			return err
 		}
@@ -1118,7 +1115,18 @@ func (o *xxx_GetErrorStringOperation) UnmarshalNDRResponse(ctx context.Context, 
 			}
 			return nil
 		})
-		_s_ppString := func(ptr interface{}) { o.String = *ptr.(*string) }
+		_s_ppString := func(ptr any) {
+			switch ptr := ptr.(type) {
+			case *string:
+				if ptr == nil {
+					o.String = ""
+				} else {
+					o.String = *ptr
+				}
+			default:
+				w.SetErr(fmt.Errorf("invalid pointer type %T for field o.String", ptr))
+			}
+		}
 		if err := w.ReadPointer(&o.String, _s_ppString, _ptr_ppString); err != nil {
 			return err
 		}

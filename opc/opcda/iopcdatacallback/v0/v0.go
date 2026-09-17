@@ -5,30 +5,14 @@ package iopcdatacallback
 import (
 	"context"
 	"fmt"
-	"strings"
-	"unicode/utf16"
 
-	dcerpc "github.com/oiweiwei/go-msrpc/dcerpc"
-	uuid "github.com/oiweiwei/go-msrpc/midl/uuid"
-	dcom "github.com/oiweiwei/go-msrpc/msrpc/dcom"
+	"github.com/oiweiwei/go-msrpc/dcerpc"
+	"github.com/oiweiwei/go-msrpc/midl/uuid"
+	"github.com/oiweiwei/go-msrpc/msrpc/dcom"
 	iunknown "github.com/oiweiwei/go-msrpc/msrpc/dcom/iunknown/v0"
-	oaut "github.com/oiweiwei/go-msrpc/msrpc/dcom/oaut"
-	dtyp "github.com/oiweiwei/go-msrpc/msrpc/dtyp"
-	ndr "github.com/oiweiwei/go-msrpc/ndr"
-)
-
-var (
-	_ = context.Background
-	_ = fmt.Errorf
-	_ = utf16.Encode
-	_ = strings.TrimPrefix
-	_ = ndr.ZeroString
-	_ = (*uuid.UUID)(nil)
-	_ = (*dcerpc.SyntaxID)(nil)
-	_ = dcom.GoPackage
-	_ = iunknown.GoPackage
-	_ = oaut.GoPackage
-	_ = dtyp.GoPackage
+	"github.com/oiweiwei/go-msrpc/msrpc/dcom/oaut"
+	"github.com/oiweiwei/go-msrpc/msrpc/dtyp"
+	"github.com/oiweiwei/go-msrpc/ndr"
 )
 
 var (
@@ -540,7 +524,18 @@ func (o *xxx_OnDataChangeOperation) UnmarshalNDRRequest(ctx context.Context, w n
 				}
 				return nil
 			})
-			_s_pvValues := func(ptr interface{}) { o.Values[i1] = *ptr.(**oaut.Variant) }
+			_s_pvValues := func(ptr any) {
+				switch ptr := ptr.(type) {
+				case **oaut.Variant:
+					if ptr == nil {
+						o.Values[i1] = nil
+					} else {
+						o.Values[i1] = *ptr
+					}
+				default:
+					w.SetErr(fmt.Errorf("invalid pointer type %T for field o.Values[i1]", ptr))
+				}
+			}
 			if err := w.ReadPointer(&o.Values[i1], _s_pvValues, _ptr_pvValues); err != nil {
 				return err
 			}
@@ -1127,7 +1122,18 @@ func (o *xxx_OnReadCompleteOperation) UnmarshalNDRRequest(ctx context.Context, w
 				}
 				return nil
 			})
-			_s_pvValues := func(ptr interface{}) { o.Values[i1] = *ptr.(**oaut.Variant) }
+			_s_pvValues := func(ptr any) {
+				switch ptr := ptr.(type) {
+				case **oaut.Variant:
+					if ptr == nil {
+						o.Values[i1] = nil
+					} else {
+						o.Values[i1] = *ptr
+					}
+				default:
+					w.SetErr(fmt.Errorf("invalid pointer type %T for field o.Values[i1]", ptr))
+				}
+			}
 			if err := w.ReadPointer(&o.Values[i1], _s_pvValues, _ptr_pvValues); err != nil {
 				return err
 			}

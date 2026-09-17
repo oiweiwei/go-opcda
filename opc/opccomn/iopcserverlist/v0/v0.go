@@ -5,28 +5,13 @@ package iopcserverlist
 import (
 	"context"
 	"fmt"
-	"strings"
-	"unicode/utf16"
 
-	dcerpc "github.com/oiweiwei/go-msrpc/dcerpc"
-	uuid "github.com/oiweiwei/go-msrpc/midl/uuid"
-	dcom "github.com/oiweiwei/go-msrpc/msrpc/dcom"
+	"github.com/oiweiwei/go-msrpc/dcerpc"
+	"github.com/oiweiwei/go-msrpc/midl/uuid"
+	"github.com/oiweiwei/go-msrpc/msrpc/dcom"
 	iunknown "github.com/oiweiwei/go-msrpc/msrpc/dcom/iunknown/v0"
-	ndr "github.com/oiweiwei/go-msrpc/ndr"
-	comcat "github.com/oiweiwei/go-opcda/opc/sdk/comcat"
-)
-
-var (
-	_ = context.Background
-	_ = fmt.Errorf
-	_ = utf16.Encode
-	_ = strings.TrimPrefix
-	_ = ndr.ZeroString
-	_ = (*uuid.UUID)(nil)
-	_ = (*dcerpc.SyntaxID)(nil)
-	_ = dcom.GoPackage
-	_ = iunknown.GoPackage
-	_ = comcat.GoPackage
+	"github.com/oiweiwei/go-msrpc/ndr"
+	"github.com/oiweiwei/go-opcda/opc/sdk/comcat"
 )
 
 var (
@@ -473,7 +458,18 @@ func (o *xxx_EnumClassesOfCategoriesOperation) UnmarshalNDRResponse(ctx context.
 			}
 			return nil
 		})
-		_s_ppenumClsid := func(ptr interface{}) { o.ClassID = *ptr.(**comcat.IEnumGUID) }
+		_s_ppenumClsid := func(ptr any) {
+			switch ptr := ptr.(type) {
+			case **comcat.IEnumGUID:
+				if ptr == nil {
+					o.ClassID = nil
+				} else {
+					o.ClassID = *ptr
+				}
+			default:
+				w.SetErr(fmt.Errorf("invalid pointer type %T for field o.ClassID", ptr))
+			}
+		}
 		if err := w.ReadPointer(&o.ClassID, _s_ppenumClsid, _ptr_ppenumClsid); err != nil {
 			return err
 		}
@@ -776,7 +772,18 @@ func (o *xxx_GetClassDetailsOperation) UnmarshalNDRResponse(ctx context.Context,
 			}
 			return nil
 		})
-		_s_ppszProgID := func(ptr interface{}) { o.ProgrammaticID = *ptr.(*string) }
+		_s_ppszProgID := func(ptr any) {
+			switch ptr := ptr.(type) {
+			case *string:
+				if ptr == nil {
+					o.ProgrammaticID = ""
+				} else {
+					o.ProgrammaticID = *ptr
+				}
+			default:
+				w.SetErr(fmt.Errorf("invalid pointer type %T for field o.ProgrammaticID", ptr))
+			}
+		}
 		if err := w.ReadPointer(&o.ProgrammaticID, _s_ppszProgID, _ptr_ppszProgID); err != nil {
 			return err
 		}
@@ -792,7 +799,18 @@ func (o *xxx_GetClassDetailsOperation) UnmarshalNDRResponse(ctx context.Context,
 			}
 			return nil
 		})
-		_s_ppszUserType := func(ptr interface{}) { o.UserType = *ptr.(*string) }
+		_s_ppszUserType := func(ptr any) {
+			switch ptr := ptr.(type) {
+			case *string:
+				if ptr == nil {
+					o.UserType = ""
+				} else {
+					o.UserType = *ptr
+				}
+			default:
+				w.SetErr(fmt.Errorf("invalid pointer type %T for field o.UserType", ptr))
+			}
+		}
 		if err := w.ReadPointer(&o.UserType, _s_ppszUserType, _ptr_ppszUserType); err != nil {
 			return err
 		}

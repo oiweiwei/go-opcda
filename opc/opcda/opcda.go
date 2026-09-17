@@ -6,28 +6,11 @@ package opcda
 import (
 	"context"
 	"fmt"
-	"strings"
-	"unicode/utf16"
 
-	dcerpc "github.com/oiweiwei/go-msrpc/dcerpc"
-	uuid "github.com/oiweiwei/go-msrpc/midl/uuid"
-	dcom "github.com/oiweiwei/go-msrpc/msrpc/dcom"
-	oaut "github.com/oiweiwei/go-msrpc/msrpc/dcom/oaut"
-	dtyp "github.com/oiweiwei/go-msrpc/msrpc/dtyp"
-	ndr "github.com/oiweiwei/go-msrpc/ndr"
-)
-
-var (
-	_ = context.Background
-	_ = fmt.Errorf
-	_ = utf16.Encode
-	_ = strings.TrimPrefix
-	_ = ndr.ZeroString
-	_ = (*uuid.UUID)(nil)
-	_ = (*dcerpc.SyntaxID)(nil)
-	_ = dtyp.GoPackage
-	_ = oaut.GoPackage
-	_ = dcom.GoPackage
+	"github.com/oiweiwei/go-msrpc/msrpc/dcom"
+	"github.com/oiweiwei/go-msrpc/msrpc/dcom/oaut"
+	"github.com/oiweiwei/go-msrpc/msrpc/dtyp"
+	"github.com/oiweiwei/go-msrpc/ndr"
 )
 
 var (
@@ -666,7 +649,18 @@ func (o *ItemState) UnmarshalNDR(ctx context.Context, w ndr.Reader) error {
 		}
 		return nil
 	})
-	_s_vDataValue := func(ptr interface{}) { o.DataValue = *ptr.(**oaut.Variant) }
+	_s_vDataValue := func(ptr any) {
+		switch ptr := ptr.(type) {
+		case **oaut.Variant:
+			if ptr == nil {
+				o.DataValue = nil
+			} else {
+				o.DataValue = *ptr
+			}
+		default:
+			w.SetErr(fmt.Errorf("invalid pointer type %T for field o.DataValue", ptr))
+		}
+	}
 	if err := w.ReadPointer(&o.DataValue, _s_vDataValue, _ptr_vDataValue); err != nil {
 		return err
 	}
@@ -821,7 +815,18 @@ func (o *ServerStatus) UnmarshalNDR(ctx context.Context, w ndr.Reader) error {
 		}
 		return nil
 	})
-	_s_szVendorInfo := func(ptr interface{}) { o.VendorInformation = *ptr.(*string) }
+	_s_szVendorInfo := func(ptr any) {
+		switch ptr := ptr.(type) {
+		case *string:
+			if ptr == nil {
+				o.VendorInformation = ""
+			} else {
+				o.VendorInformation = *ptr
+			}
+		default:
+			w.SetErr(fmt.Errorf("invalid pointer type %T for field o.VendorInformation", ptr))
+		}
+	}
 	if err := w.ReadPointer(&o.VendorInformation, _s_szVendorInfo, _ptr_szVendorInfo); err != nil {
 		return err
 	}
@@ -959,7 +964,18 @@ func (o *ItemDefinition) UnmarshalNDR(ctx context.Context, w ndr.Reader) error {
 		}
 		return nil
 	})
-	_s_szAccessPath := func(ptr interface{}) { o.AccessPath = *ptr.(*string) }
+	_s_szAccessPath := func(ptr any) {
+		switch ptr := ptr.(type) {
+		case *string:
+			if ptr == nil {
+				o.AccessPath = ""
+			} else {
+				o.AccessPath = *ptr
+			}
+		default:
+			w.SetErr(fmt.Errorf("invalid pointer type %T for field o.AccessPath", ptr))
+		}
+	}
 	if err := w.ReadPointer(&o.AccessPath, _s_szAccessPath, _ptr_szAccessPath); err != nil {
 		return err
 	}
@@ -969,7 +985,18 @@ func (o *ItemDefinition) UnmarshalNDR(ctx context.Context, w ndr.Reader) error {
 		}
 		return nil
 	})
-	_s_szItemID := func(ptr interface{}) { o.ItemID = *ptr.(*string) }
+	_s_szItemID := func(ptr any) {
+		switch ptr := ptr.(type) {
+		case *string:
+			if ptr == nil {
+				o.ItemID = ""
+			} else {
+				o.ItemID = *ptr
+			}
+		default:
+			w.SetErr(fmt.Errorf("invalid pointer type %T for field o.ItemID", ptr))
+		}
+	}
 	if err := w.ReadPointer(&o.ItemID, _s_szItemID, _ptr_szItemID); err != nil {
 		return err
 	}
@@ -1009,7 +1036,18 @@ func (o *ItemDefinition) UnmarshalNDR(ctx context.Context, w ndr.Reader) error {
 		}
 		return nil
 	})
-	_s_pBlob := func(ptr interface{}) { o.Blob = *ptr.(*[]byte) }
+	_s_pBlob := func(ptr any) {
+		switch ptr := ptr.(type) {
+		case *[]byte:
+			if ptr == nil {
+				o.Blob = nil
+			} else {
+				o.Blob = *ptr
+			}
+		default:
+			w.SetErr(fmt.Errorf("invalid pointer type %T for field o.Blob", ptr))
+		}
+	}
 	if err := w.ReadPointer(&o.Blob, _s_pBlob, _ptr_pBlob); err != nil {
 		return err
 	}
@@ -1188,7 +1226,18 @@ func (o *ItemAttributes) UnmarshalNDR(ctx context.Context, w ndr.Reader) error {
 		}
 		return nil
 	})
-	_s_szAccessPath := func(ptr interface{}) { o.AccessPath = *ptr.(*string) }
+	_s_szAccessPath := func(ptr any) {
+		switch ptr := ptr.(type) {
+		case *string:
+			if ptr == nil {
+				o.AccessPath = ""
+			} else {
+				o.AccessPath = *ptr
+			}
+		default:
+			w.SetErr(fmt.Errorf("invalid pointer type %T for field o.AccessPath", ptr))
+		}
+	}
 	if err := w.ReadPointer(&o.AccessPath, _s_szAccessPath, _ptr_szAccessPath); err != nil {
 		return err
 	}
@@ -1198,7 +1247,18 @@ func (o *ItemAttributes) UnmarshalNDR(ctx context.Context, w ndr.Reader) error {
 		}
 		return nil
 	})
-	_s_szItemID := func(ptr interface{}) { o.ItemID = *ptr.(*string) }
+	_s_szItemID := func(ptr any) {
+		switch ptr := ptr.(type) {
+		case *string:
+			if ptr == nil {
+				o.ItemID = ""
+			} else {
+				o.ItemID = *ptr
+			}
+		default:
+			w.SetErr(fmt.Errorf("invalid pointer type %T for field o.ItemID", ptr))
+		}
+	}
 	if err := w.ReadPointer(&o.ItemID, _s_szItemID, _ptr_szItemID); err != nil {
 		return err
 	}
@@ -1244,7 +1304,18 @@ func (o *ItemAttributes) UnmarshalNDR(ctx context.Context, w ndr.Reader) error {
 		}
 		return nil
 	})
-	_s_pBlob := func(ptr interface{}) { o.Blob = *ptr.(*[]byte) }
+	_s_pBlob := func(ptr any) {
+		switch ptr := ptr.(type) {
+		case *[]byte:
+			if ptr == nil {
+				o.Blob = nil
+			} else {
+				o.Blob = *ptr
+			}
+		default:
+			w.SetErr(fmt.Errorf("invalid pointer type %T for field o.Blob", ptr))
+		}
+	}
 	if err := w.ReadPointer(&o.Blob, _s_pBlob, _ptr_pBlob); err != nil {
 		return err
 	}
@@ -1266,7 +1337,18 @@ func (o *ItemAttributes) UnmarshalNDR(ctx context.Context, w ndr.Reader) error {
 		}
 		return nil
 	})
-	_s_vEUInfo := func(ptr interface{}) { o.EngineeringUnitInformation = *ptr.(**oaut.Variant) }
+	_s_vEUInfo := func(ptr any) {
+		switch ptr := ptr.(type) {
+		case **oaut.Variant:
+			if ptr == nil {
+				o.EngineeringUnitInformation = nil
+			} else {
+				o.EngineeringUnitInformation = *ptr
+			}
+		default:
+			w.SetErr(fmt.Errorf("invalid pointer type %T for field o.EngineeringUnitInformation", ptr))
+		}
+	}
 	if err := w.ReadPointer(&o.EngineeringUnitInformation, _s_vEUInfo, _ptr_vEUInfo); err != nil {
 		return err
 	}
@@ -1399,7 +1481,18 @@ func (o *ItemResult) UnmarshalNDR(ctx context.Context, w ndr.Reader) error {
 		}
 		return nil
 	})
-	_s_pBlob := func(ptr interface{}) { o.Blob = *ptr.(*[]byte) }
+	_s_pBlob := func(ptr any) {
+		switch ptr := ptr.(type) {
+		case *[]byte:
+			if ptr == nil {
+				o.Blob = nil
+			} else {
+				o.Blob = *ptr
+			}
+		default:
+			w.SetErr(fmt.Errorf("invalid pointer type %T for field o.Blob", ptr))
+		}
+	}
 	if err := w.ReadPointer(&o.Blob, _s_pBlob, _ptr_pBlob); err != nil {
 		return err
 	}
@@ -1427,6 +1520,9 @@ func (o *ItemProperties) xxx_PreparePayload(ctx context.Context) error {
 }
 
 func (o *ItemProperties) NDRSizeInfo() []uint64 {
+	if o == nil {
+		o = &ItemProperties{}
+	}
 	dimSize1 := uint64(o.DataCount)
 	return []uint64{
 		dimSize1,
@@ -1521,6 +1617,9 @@ func (o *AsyncIO) xxx_PreparePayload(ctx context.Context) error {
 }
 
 func (o *AsyncIO) NDRSizeInfo() []uint64 {
+	if o == nil {
+		o = &AsyncIO{}
+	}
 	dimSize1 := uint64(o.DataCount)
 	return []uint64{
 		dimSize1,
@@ -1617,6 +1716,9 @@ func (o *ServerPublicGroups) xxx_PreparePayload(ctx context.Context) error {
 }
 
 func (o *ServerPublicGroups) NDRSizeInfo() []uint64 {
+	if o == nil {
+		o = &ServerPublicGroups{}
+	}
 	dimSize1 := uint64(o.DataCount)
 	return []uint64{
 		dimSize1,
@@ -1713,6 +1815,9 @@ func (o *ItemManagement) xxx_PreparePayload(ctx context.Context) error {
 }
 
 func (o *ItemManagement) NDRSizeInfo() []uint64 {
+	if o == nil {
+		o = &ItemManagement{}
+	}
 	dimSize1 := uint64(o.DataCount)
 	return []uint64{
 		dimSize1,
@@ -1807,6 +1912,9 @@ func (o *SyncIO) xxx_PreparePayload(ctx context.Context) error {
 }
 
 func (o *SyncIO) NDRSizeInfo() []uint64 {
+	if o == nil {
+		o = &SyncIO{}
+	}
 	dimSize1 := uint64(o.DataCount)
 	return []uint64{
 		dimSize1,
@@ -1901,6 +2009,9 @@ func (o *AsyncIO2) xxx_PreparePayload(ctx context.Context) error {
 }
 
 func (o *AsyncIO2) NDRSizeInfo() []uint64 {
+	if o == nil {
+		o = &AsyncIO2{}
+	}
 	dimSize1 := uint64(o.DataCount)
 	return []uint64{
 		dimSize1,
@@ -1995,6 +2106,9 @@ func (o *Server) xxx_PreparePayload(ctx context.Context) error {
 }
 
 func (o *Server) NDRSizeInfo() []uint64 {
+	if o == nil {
+		o = &Server{}
+	}
 	dimSize1 := uint64(o.DataCount)
 	return []uint64{
 		dimSize1,
@@ -2091,6 +2205,9 @@ func (o *GroupStateManagement) xxx_PreparePayload(ctx context.Context) error {
 }
 
 func (o *GroupStateManagement) NDRSizeInfo() []uint64 {
+	if o == nil {
+		o = &GroupStateManagement{}
+	}
 	dimSize1 := uint64(o.DataCount)
 	return []uint64{
 		dimSize1,
@@ -2185,6 +2302,9 @@ func (o *DataCallback) xxx_PreparePayload(ctx context.Context) error {
 }
 
 func (o *DataCallback) NDRSizeInfo() []uint64 {
+	if o == nil {
+		o = &DataCallback{}
+	}
 	dimSize1 := uint64(o.DataCount)
 	return []uint64{
 		dimSize1,
@@ -2281,6 +2401,9 @@ func (o *PublicGroupStateManagement) xxx_PreparePayload(ctx context.Context) err
 }
 
 func (o *PublicGroupStateManagement) NDRSizeInfo() []uint64 {
+	if o == nil {
+		o = &PublicGroupStateManagement{}
+	}
 	dimSize1 := uint64(o.DataCount)
 	return []uint64{
 		dimSize1,
@@ -2377,6 +2500,9 @@ func (o *IEnumOPCItemAttributes) xxx_PreparePayload(ctx context.Context) error {
 }
 
 func (o *IEnumOPCItemAttributes) NDRSizeInfo() []uint64 {
+	if o == nil {
+		o = &IEnumOPCItemAttributes{}
+	}
 	dimSize1 := uint64(o.DataCount)
 	return []uint64{
 		dimSize1,
@@ -2473,6 +2599,9 @@ func (o *BrowseServerAddressSpace) xxx_PreparePayload(ctx context.Context) error
 }
 
 func (o *BrowseServerAddressSpace) NDRSizeInfo() []uint64 {
+	if o == nil {
+		o = &BrowseServerAddressSpace{}
+	}
 	dimSize1 := uint64(o.DataCount)
 	return []uint64{
 		dimSize1,

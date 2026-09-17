@@ -6,26 +6,10 @@ package comcat
 import (
 	"context"
 	"fmt"
-	"strings"
-	"unicode/utf16"
 
-	dcerpc "github.com/oiweiwei/go-msrpc/dcerpc"
-	uuid "github.com/oiweiwei/go-msrpc/midl/uuid"
-	dcom "github.com/oiweiwei/go-msrpc/msrpc/dcom"
-	dtyp "github.com/oiweiwei/go-msrpc/msrpc/dtyp"
-	ndr "github.com/oiweiwei/go-msrpc/ndr"
-)
-
-var (
-	_ = context.Background
-	_ = fmt.Errorf
-	_ = utf16.Encode
-	_ = strings.TrimPrefix
-	_ = ndr.ZeroString
-	_ = (*uuid.UUID)(nil)
-	_ = (*dcerpc.SyntaxID)(nil)
-	_ = dtyp.GoPackage
-	_ = dcom.GoPackage
+	"github.com/oiweiwei/go-msrpc/msrpc/dcom"
+	"github.com/oiweiwei/go-msrpc/msrpc/dtyp"
+	"github.com/oiweiwei/go-msrpc/ndr"
 )
 
 var (
@@ -129,6 +113,9 @@ func (o *IEnumCategoryID) xxx_PreparePayload(ctx context.Context) error {
 }
 
 func (o *IEnumCategoryID) NDRSizeInfo() []uint64 {
+	if o == nil {
+		o = &IEnumCategoryID{}
+	}
 	dimSize1 := uint64(o.DataCount)
 	return []uint64{
 		dimSize1,
@@ -223,6 +210,9 @@ func (o *IEnumClassID) xxx_PreparePayload(ctx context.Context) error {
 }
 
 func (o *IEnumClassID) NDRSizeInfo() []uint64 {
+	if o == nil {
+		o = &IEnumClassID{}
+	}
 	dimSize1 := uint64(o.DataCount)
 	return []uint64{
 		dimSize1,
@@ -317,6 +307,9 @@ func (o *IEnumGUID) xxx_PreparePayload(ctx context.Context) error {
 }
 
 func (o *IEnumGUID) NDRSizeInfo() []uint64 {
+	if o == nil {
+		o = &IEnumGUID{}
+	}
 	dimSize1 := uint64(o.DataCount)
 	return []uint64{
 		dimSize1,
@@ -413,6 +406,9 @@ func (o *ICategoryRegister) xxx_PreparePayload(ctx context.Context) error {
 }
 
 func (o *ICategoryRegister) NDRSizeInfo() []uint64 {
+	if o == nil {
+		o = &ICategoryRegister{}
+	}
 	dimSize1 := uint64(o.DataCount)
 	return []uint64{
 		dimSize1,
@@ -509,6 +505,9 @@ func (o *ICategoryInformation) xxx_PreparePayload(ctx context.Context) error {
 }
 
 func (o *ICategoryInformation) NDRSizeInfo() []uint64 {
+	if o == nil {
+		o = &ICategoryInformation{}
+	}
 	dimSize1 := uint64(o.DataCount)
 	return []uint64{
 		dimSize1,
@@ -605,6 +604,9 @@ func (o *IEnumCategoryInformation) xxx_PreparePayload(ctx context.Context) error
 }
 
 func (o *IEnumCategoryInformation) NDRSizeInfo() []uint64 {
+	if o == nil {
+		o = &IEnumCategoryInformation{}
+	}
 	dimSize1 := uint64(o.DataCount)
 	return []uint64{
 		dimSize1,

@@ -5,36 +5,15 @@ package opccomn
 import (
 	"context"
 	"fmt"
-	"strings"
-	"unicode/utf16"
 
-	dcerpc "github.com/oiweiwei/go-msrpc/dcerpc"
-	uuid "github.com/oiweiwei/go-msrpc/midl/uuid"
-	dcom "github.com/oiweiwei/go-msrpc/msrpc/dcom"
+	"github.com/oiweiwei/go-msrpc/dcerpc"
+	"github.com/oiweiwei/go-msrpc/msrpc/dcom"
 	dcom_client "github.com/oiweiwei/go-msrpc/msrpc/dcom/client"
 	iremunknown "github.com/oiweiwei/go-msrpc/msrpc/dcom/iremunknown/v0"
 	iremunknown2 "github.com/oiweiwei/go-msrpc/msrpc/dcom/iremunknown2/v0"
-	ndr "github.com/oiweiwei/go-msrpc/ndr"
 	iopccommon "github.com/oiweiwei/go-opcda/opc/opccomn/iopccommon/v0"
 	iopcserverlist "github.com/oiweiwei/go-opcda/opc/opccomn/iopcserverlist/v0"
 	iopcshutdown "github.com/oiweiwei/go-opcda/opc/opccomn/iopcshutdown/v0"
-)
-
-var (
-	_ = context.Background
-	_ = fmt.Errorf
-	_ = utf16.Encode
-	_ = strings.TrimPrefix
-	_ = ndr.ZeroString
-	_ = (*uuid.UUID)(nil)
-	_ = (*dcerpc.SyntaxID)(nil)
-	_ = dcom_client.GoPackage
-	_ = dcom.GoPackage
-	_ = iremunknown.GoPackage
-	_ = iremunknown2.GoPackage
-	_ = iopcshutdown.GoPackage
-	_ = iopccommon.GoPackage
-	_ = iopcserverlist.GoPackage
 )
 
 var (

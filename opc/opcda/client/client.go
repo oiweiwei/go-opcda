@@ -5,16 +5,12 @@ package opcda
 import (
 	"context"
 	"fmt"
-	"strings"
-	"unicode/utf16"
 
-	dcerpc "github.com/oiweiwei/go-msrpc/dcerpc"
-	uuid "github.com/oiweiwei/go-msrpc/midl/uuid"
-	dcom "github.com/oiweiwei/go-msrpc/msrpc/dcom"
+	"github.com/oiweiwei/go-msrpc/dcerpc"
+	"github.com/oiweiwei/go-msrpc/msrpc/dcom"
 	dcom_client "github.com/oiweiwei/go-msrpc/msrpc/dcom/client"
 	iremunknown "github.com/oiweiwei/go-msrpc/msrpc/dcom/iremunknown/v0"
 	iremunknown2 "github.com/oiweiwei/go-msrpc/msrpc/dcom/iremunknown2/v0"
-	ndr "github.com/oiweiwei/go-msrpc/ndr"
 	ienumopcitemattributes "github.com/oiweiwei/go-opcda/opc/opcda/ienumopcitemattributes/v0"
 	iopcasyncio "github.com/oiweiwei/go-opcda/opc/opcda/iopcasyncio/v0"
 	iopcasyncio2 "github.com/oiweiwei/go-opcda/opc/opcda/iopcasyncio2/v0"
@@ -27,32 +23,6 @@ import (
 	iopcserver "github.com/oiweiwei/go-opcda/opc/opcda/iopcserver/v0"
 	iopcserverpublicgroups "github.com/oiweiwei/go-opcda/opc/opcda/iopcserverpublicgroups/v0"
 	iopcsyncio "github.com/oiweiwei/go-opcda/opc/opcda/iopcsyncio/v0"
-)
-
-var (
-	_ = context.Background
-	_ = fmt.Errorf
-	_ = utf16.Encode
-	_ = strings.TrimPrefix
-	_ = ndr.ZeroString
-	_ = (*uuid.UUID)(nil)
-	_ = (*dcerpc.SyntaxID)(nil)
-	_ = dcom_client.GoPackage
-	_ = dcom.GoPackage
-	_ = iremunknown.GoPackage
-	_ = iremunknown2.GoPackage
-	_ = iopcserver.GoPackage
-	_ = iopcserverpublicgroups.GoPackage
-	_ = iopcbrowseserveraddressspace.GoPackage
-	_ = iopcgroupstatemgt.GoPackage
-	_ = iopcpublicgroupstatemgt.GoPackage
-	_ = iopcsyncio.GoPackage
-	_ = iopcasyncio.GoPackage
-	_ = iopcitemmgt.GoPackage
-	_ = ienumopcitemattributes.GoPackage
-	_ = iopcdatacallback.GoPackage
-	_ = iopcasyncio2.GoPackage
-	_ = iopcitemproperties.GoPackage
 )
 
 var (

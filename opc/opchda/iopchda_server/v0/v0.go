@@ -5,32 +5,15 @@ package iopchda_server
 import (
 	"context"
 	"fmt"
-	"strings"
-	"unicode/utf16"
 
-	dcerpc "github.com/oiweiwei/go-msrpc/dcerpc"
-	uuid "github.com/oiweiwei/go-msrpc/midl/uuid"
-	dcom "github.com/oiweiwei/go-msrpc/msrpc/dcom"
+	"github.com/oiweiwei/go-msrpc/dcerpc"
+	"github.com/oiweiwei/go-msrpc/midl/uuid"
+	"github.com/oiweiwei/go-msrpc/msrpc/dcom"
 	iunknown "github.com/oiweiwei/go-msrpc/msrpc/dcom/iunknown/v0"
-	oaut "github.com/oiweiwei/go-msrpc/msrpc/dcom/oaut"
-	dtyp "github.com/oiweiwei/go-msrpc/msrpc/dtyp"
-	ndr "github.com/oiweiwei/go-msrpc/ndr"
-	opchda "github.com/oiweiwei/go-opcda/opc/opchda"
-)
-
-var (
-	_ = context.Background
-	_ = fmt.Errorf
-	_ = utf16.Encode
-	_ = strings.TrimPrefix
-	_ = ndr.ZeroString
-	_ = (*uuid.UUID)(nil)
-	_ = (*dcerpc.SyntaxID)(nil)
-	_ = dcom.GoPackage
-	_ = iunknown.GoPackage
-	_ = opchda.GoPackage
-	_ = dtyp.GoPackage
-	_ = oaut.GoPackage
+	"github.com/oiweiwei/go-msrpc/msrpc/dcom/oaut"
+	"github.com/oiweiwei/go-msrpc/msrpc/dtyp"
+	"github.com/oiweiwei/go-msrpc/ndr"
+	"github.com/oiweiwei/go-opcda/opc/opchda"
 )
 
 var (
@@ -620,7 +603,18 @@ func (o *xxx_GetItemAttributesOperation) UnmarshalNDRResponse(ctx context.Contex
 			}
 			return nil
 		})
-		_s_ppdwAttrID := func(ptr interface{}) { o.AttributeID = *ptr.(*[]uint32) }
+		_s_ppdwAttrID := func(ptr any) {
+			switch ptr := ptr.(type) {
+			case *[]uint32:
+				if ptr == nil {
+					o.AttributeID = nil
+				} else {
+					o.AttributeID = *ptr
+				}
+			default:
+				w.SetErr(fmt.Errorf("invalid pointer type %T for field o.AttributeID", ptr))
+			}
+		}
 		if err := w.ReadPointer(&o.AttributeID, _s_ppdwAttrID, _ptr_ppdwAttrID); err != nil {
 			return err
 		}
@@ -651,14 +645,36 @@ func (o *xxx_GetItemAttributesOperation) UnmarshalNDRResponse(ctx context.Contex
 					}
 					return nil
 				})
-				_s_ppszAttrName := func(ptr interface{}) { o.AttributeName[i1] = *ptr.(*string) }
+				_s_ppszAttrName := func(ptr any) {
+					switch ptr := ptr.(type) {
+					case *string:
+						if ptr == nil {
+							o.AttributeName[i1] = ""
+						} else {
+							o.AttributeName[i1] = *ptr
+						}
+					default:
+						w.SetErr(fmt.Errorf("invalid pointer type %T for field o.AttributeName[i1]", ptr))
+					}
+				}
 				if err := w.ReadPointer(&o.AttributeName[i1], _s_ppszAttrName, _ptr_ppszAttrName); err != nil {
 					return err
 				}
 			}
 			return nil
 		})
-		_s_ppszAttrName := func(ptr interface{}) { o.AttributeName = *ptr.(*[]string) }
+		_s_ppszAttrName := func(ptr any) {
+			switch ptr := ptr.(type) {
+			case *[]string:
+				if ptr == nil {
+					o.AttributeName = nil
+				} else {
+					o.AttributeName = *ptr
+				}
+			default:
+				w.SetErr(fmt.Errorf("invalid pointer type %T for field o.AttributeName", ptr))
+			}
+		}
 		if err := w.ReadPointer(&o.AttributeName, _s_ppszAttrName, _ptr_ppszAttrName); err != nil {
 			return err
 		}
@@ -689,14 +705,36 @@ func (o *xxx_GetItemAttributesOperation) UnmarshalNDRResponse(ctx context.Contex
 					}
 					return nil
 				})
-				_s_ppszAttrDesc := func(ptr interface{}) { o.AttributeDescription[i1] = *ptr.(*string) }
+				_s_ppszAttrDesc := func(ptr any) {
+					switch ptr := ptr.(type) {
+					case *string:
+						if ptr == nil {
+							o.AttributeDescription[i1] = ""
+						} else {
+							o.AttributeDescription[i1] = *ptr
+						}
+					default:
+						w.SetErr(fmt.Errorf("invalid pointer type %T for field o.AttributeDescription[i1]", ptr))
+					}
+				}
 				if err := w.ReadPointer(&o.AttributeDescription[i1], _s_ppszAttrDesc, _ptr_ppszAttrDesc); err != nil {
 					return err
 				}
 			}
 			return nil
 		})
-		_s_ppszAttrDesc := func(ptr interface{}) { o.AttributeDescription = *ptr.(*[]string) }
+		_s_ppszAttrDesc := func(ptr any) {
+			switch ptr := ptr.(type) {
+			case *[]string:
+				if ptr == nil {
+					o.AttributeDescription = nil
+				} else {
+					o.AttributeDescription = *ptr
+				}
+			default:
+				w.SetErr(fmt.Errorf("invalid pointer type %T for field o.AttributeDescription", ptr))
+			}
+		}
 		if err := w.ReadPointer(&o.AttributeDescription, _s_ppszAttrDesc, _ptr_ppszAttrDesc); err != nil {
 			return err
 		}
@@ -727,7 +765,18 @@ func (o *xxx_GetItemAttributesOperation) UnmarshalNDRResponse(ctx context.Contex
 			}
 			return nil
 		})
-		_s_ppvtAttrDataType := func(ptr interface{}) { o.AttributeDataType = *ptr.(*[]uint16) }
+		_s_ppvtAttrDataType := func(ptr any) {
+			switch ptr := ptr.(type) {
+			case *[]uint16:
+				if ptr == nil {
+					o.AttributeDataType = nil
+				} else {
+					o.AttributeDataType = *ptr
+				}
+			default:
+				w.SetErr(fmt.Errorf("invalid pointer type %T for field o.AttributeDataType", ptr))
+			}
+		}
 		if err := w.ReadPointer(&o.AttributeDataType, _s_ppvtAttrDataType, _ptr_ppvtAttrDataType); err != nil {
 			return err
 		}
@@ -1143,7 +1192,18 @@ func (o *xxx_GetAggregatesOperation) UnmarshalNDRResponse(ctx context.Context, w
 			}
 			return nil
 		})
-		_s_ppdwAggrID := func(ptr interface{}) { o.AggregateID = *ptr.(*[]uint32) }
+		_s_ppdwAggrID := func(ptr any) {
+			switch ptr := ptr.(type) {
+			case *[]uint32:
+				if ptr == nil {
+					o.AggregateID = nil
+				} else {
+					o.AggregateID = *ptr
+				}
+			default:
+				w.SetErr(fmt.Errorf("invalid pointer type %T for field o.AggregateID", ptr))
+			}
+		}
 		if err := w.ReadPointer(&o.AggregateID, _s_ppdwAggrID, _ptr_ppdwAggrID); err != nil {
 			return err
 		}
@@ -1174,14 +1234,36 @@ func (o *xxx_GetAggregatesOperation) UnmarshalNDRResponse(ctx context.Context, w
 					}
 					return nil
 				})
-				_s_ppszAggrName := func(ptr interface{}) { o.AggregateName[i1] = *ptr.(*string) }
+				_s_ppszAggrName := func(ptr any) {
+					switch ptr := ptr.(type) {
+					case *string:
+						if ptr == nil {
+							o.AggregateName[i1] = ""
+						} else {
+							o.AggregateName[i1] = *ptr
+						}
+					default:
+						w.SetErr(fmt.Errorf("invalid pointer type %T for field o.AggregateName[i1]", ptr))
+					}
+				}
 				if err := w.ReadPointer(&o.AggregateName[i1], _s_ppszAggrName, _ptr_ppszAggrName); err != nil {
 					return err
 				}
 			}
 			return nil
 		})
-		_s_ppszAggrName := func(ptr interface{}) { o.AggregateName = *ptr.(*[]string) }
+		_s_ppszAggrName := func(ptr any) {
+			switch ptr := ptr.(type) {
+			case *[]string:
+				if ptr == nil {
+					o.AggregateName = nil
+				} else {
+					o.AggregateName = *ptr
+				}
+			default:
+				w.SetErr(fmt.Errorf("invalid pointer type %T for field o.AggregateName", ptr))
+			}
+		}
 		if err := w.ReadPointer(&o.AggregateName, _s_ppszAggrName, _ptr_ppszAggrName); err != nil {
 			return err
 		}
@@ -1212,14 +1294,36 @@ func (o *xxx_GetAggregatesOperation) UnmarshalNDRResponse(ctx context.Context, w
 					}
 					return nil
 				})
-				_s_ppszAggrDesc := func(ptr interface{}) { o.AggregateDescription[i1] = *ptr.(*string) }
+				_s_ppszAggrDesc := func(ptr any) {
+					switch ptr := ptr.(type) {
+					case *string:
+						if ptr == nil {
+							o.AggregateDescription[i1] = ""
+						} else {
+							o.AggregateDescription[i1] = *ptr
+						}
+					default:
+						w.SetErr(fmt.Errorf("invalid pointer type %T for field o.AggregateDescription[i1]", ptr))
+					}
+				}
 				if err := w.ReadPointer(&o.AggregateDescription[i1], _s_ppszAggrDesc, _ptr_ppszAggrDesc); err != nil {
 					return err
 				}
 			}
 			return nil
 		})
-		_s_ppszAggrDesc := func(ptr interface{}) { o.AggregateDescription = *ptr.(*[]string) }
+		_s_ppszAggrDesc := func(ptr any) {
+			switch ptr := ptr.(type) {
+			case *[]string:
+				if ptr == nil {
+					o.AggregateDescription = nil
+				} else {
+					o.AggregateDescription = *ptr
+				}
+			default:
+				w.SetErr(fmt.Errorf("invalid pointer type %T for field o.AggregateDescription", ptr))
+			}
+		}
 		if err := w.ReadPointer(&o.AggregateDescription, _s_ppszAggrDesc, _ptr_ppszAggrDesc); err != nil {
 			return err
 		}
@@ -1597,7 +1701,18 @@ func (o *xxx_GetHistorianStatusOperation) UnmarshalNDRResponse(ctx context.Conte
 			}
 			return nil
 		})
-		_s_pftCurrentTime := func(ptr interface{}) { o.CurrentTime = *ptr.(**dtyp.Filetime) }
+		_s_pftCurrentTime := func(ptr any) {
+			switch ptr := ptr.(type) {
+			case **dtyp.Filetime:
+				if ptr == nil {
+					o.CurrentTime = nil
+				} else {
+					o.CurrentTime = *ptr
+				}
+			default:
+				w.SetErr(fmt.Errorf("invalid pointer type %T for field o.CurrentTime", ptr))
+			}
+		}
 		if err := w.ReadPointer(&o.CurrentTime, _s_pftCurrentTime, _ptr_pftCurrentTime); err != nil {
 			return err
 		}
@@ -1616,7 +1731,18 @@ func (o *xxx_GetHistorianStatusOperation) UnmarshalNDRResponse(ctx context.Conte
 			}
 			return nil
 		})
-		_s_pftStartTime := func(ptr interface{}) { o.StartTime = *ptr.(**dtyp.Filetime) }
+		_s_pftStartTime := func(ptr any) {
+			switch ptr := ptr.(type) {
+			case **dtyp.Filetime:
+				if ptr == nil {
+					o.StartTime = nil
+				} else {
+					o.StartTime = *ptr
+				}
+			default:
+				w.SetErr(fmt.Errorf("invalid pointer type %T for field o.StartTime", ptr))
+			}
+		}
 		if err := w.ReadPointer(&o.StartTime, _s_pftStartTime, _ptr_pftStartTime); err != nil {
 			return err
 		}
@@ -1656,7 +1782,18 @@ func (o *xxx_GetHistorianStatusOperation) UnmarshalNDRResponse(ctx context.Conte
 			}
 			return nil
 		})
-		_s_ppszStatusString := func(ptr interface{}) { o.StatusString = *ptr.(*string) }
+		_s_ppszStatusString := func(ptr any) {
+			switch ptr := ptr.(type) {
+			case *string:
+				if ptr == nil {
+					o.StatusString = ""
+				} else {
+					o.StatusString = *ptr
+				}
+			default:
+				w.SetErr(fmt.Errorf("invalid pointer type %T for field o.StatusString", ptr))
+			}
+		}
 		if err := w.ReadPointer(&o.StatusString, _s_ppszStatusString, _ptr_ppszStatusString); err != nil {
 			return err
 		}
@@ -1672,7 +1809,18 @@ func (o *xxx_GetHistorianStatusOperation) UnmarshalNDRResponse(ctx context.Conte
 			}
 			return nil
 		})
-		_s_ppszVendorInfo := func(ptr interface{}) { o.VendorInformation = *ptr.(*string) }
+		_s_ppszVendorInfo := func(ptr any) {
+			switch ptr := ptr.(type) {
+			case *string:
+				if ptr == nil {
+					o.VendorInformation = ""
+				} else {
+					o.VendorInformation = *ptr
+				}
+			default:
+				w.SetErr(fmt.Errorf("invalid pointer type %T for field o.VendorInformation", ptr))
+			}
+		}
 		if err := w.ReadPointer(&o.VendorInformation, _s_ppszVendorInfo, _ptr_ppszVendorInfo); err != nil {
 			return err
 		}
@@ -1966,7 +2114,18 @@ func (o *xxx_GetItemHandlesOperation) UnmarshalNDRRequest(ctx context.Context, w
 				}
 				return nil
 			})
-			_s_pszItemID := func(ptr interface{}) { o.ItemID[i1] = *ptr.(*string) }
+			_s_pszItemID := func(ptr any) {
+				switch ptr := ptr.(type) {
+				case *string:
+					if ptr == nil {
+						o.ItemID[i1] = ""
+					} else {
+						o.ItemID[i1] = *ptr
+					}
+				default:
+					w.SetErr(fmt.Errorf("invalid pointer type %T for field o.ItemID[i1]", ptr))
+				}
+			}
 			if err := w.ReadPointer(&o.ItemID[i1], _s_pszItemID, _ptr_pszItemID); err != nil {
 				return err
 			}
@@ -2150,7 +2309,18 @@ func (o *xxx_GetItemHandlesOperation) UnmarshalNDRResponse(ctx context.Context, 
 			}
 			return nil
 		})
-		_s_pphServer := func(ptr interface{}) { o.Server = *ptr.(*[]uint32) }
+		_s_pphServer := func(ptr any) {
+			switch ptr := ptr.(type) {
+			case *[]uint32:
+				if ptr == nil {
+					o.Server = nil
+				} else {
+					o.Server = *ptr
+				}
+			default:
+				w.SetErr(fmt.Errorf("invalid pointer type %T for field o.Server", ptr))
+			}
+		}
 		if err := w.ReadPointer(&o.Server, _s_pphServer, _ptr_pphServer); err != nil {
 			return err
 		}
@@ -2181,7 +2351,18 @@ func (o *xxx_GetItemHandlesOperation) UnmarshalNDRResponse(ctx context.Context, 
 			}
 			return nil
 		})
-		_s_ppErrors := func(ptr interface{}) { o.Errors = *ptr.(*[]int32) }
+		_s_ppErrors := func(ptr any) {
+			switch ptr := ptr.(type) {
+			case *[]int32:
+				if ptr == nil {
+					o.Errors = nil
+				} else {
+					o.Errors = *ptr
+				}
+			default:
+				w.SetErr(fmt.Errorf("invalid pointer type %T for field o.Errors", ptr))
+			}
+		}
 		if err := w.ReadPointer(&o.Errors, _s_ppErrors, _ptr_ppErrors); err != nil {
 			return err
 		}
@@ -2551,7 +2732,18 @@ func (o *xxx_ReleaseItemHandlesOperation) UnmarshalNDRResponse(ctx context.Conte
 			}
 			return nil
 		})
-		_s_ppErrors := func(ptr interface{}) { o.Errors = *ptr.(*[]int32) }
+		_s_ppErrors := func(ptr any) {
+			switch ptr := ptr.(type) {
+			case *[]int32:
+				if ptr == nil {
+					o.Errors = nil
+				} else {
+					o.Errors = *ptr
+				}
+			default:
+				w.SetErr(fmt.Errorf("invalid pointer type %T for field o.Errors", ptr))
+			}
+		}
 		if err := w.ReadPointer(&o.Errors, _s_ppErrors, _ptr_ppErrors); err != nil {
 			return err
 		}
@@ -2814,7 +3006,18 @@ func (o *xxx_ValidateItemIDsOperation) UnmarshalNDRRequest(ctx context.Context, 
 				}
 				return nil
 			})
-			_s_pszItemID := func(ptr interface{}) { o.ItemID[i1] = *ptr.(*string) }
+			_s_pszItemID := func(ptr any) {
+				switch ptr := ptr.(type) {
+				case *string:
+					if ptr == nil {
+						o.ItemID[i1] = ""
+					} else {
+						o.ItemID[i1] = *ptr
+					}
+				default:
+					w.SetErr(fmt.Errorf("invalid pointer type %T for field o.ItemID[i1]", ptr))
+				}
+			}
 			if err := w.ReadPointer(&o.ItemID[i1], _s_pszItemID, _ptr_pszItemID); err != nil {
 				return err
 			}
@@ -2938,7 +3141,18 @@ func (o *xxx_ValidateItemIDsOperation) UnmarshalNDRResponse(ctx context.Context,
 			}
 			return nil
 		})
-		_s_ppErrors := func(ptr interface{}) { o.Errors = *ptr.(*[]int32) }
+		_s_ppErrors := func(ptr any) {
+			switch ptr := ptr.(type) {
+			case *[]int32:
+				if ptr == nil {
+					o.Errors = nil
+				} else {
+					o.Errors = *ptr
+				}
+			default:
+				w.SetErr(fmt.Errorf("invalid pointer type %T for field o.Errors", ptr))
+			}
+		}
 		if err := w.ReadPointer(&o.Errors, _s_ppErrors, _ptr_ppErrors); err != nil {
 			return err
 		}
@@ -3309,7 +3523,18 @@ func (o *xxx_CreateBrowseOperation) UnmarshalNDRRequest(ctx context.Context, w n
 				}
 				return nil
 			})
-			_s_vFilter := func(ptr interface{}) { o.Filter[i1] = *ptr.(**oaut.Variant) }
+			_s_vFilter := func(ptr any) {
+				switch ptr := ptr.(type) {
+				case **oaut.Variant:
+					if ptr == nil {
+						o.Filter[i1] = nil
+					} else {
+						o.Filter[i1] = *ptr
+					}
+				default:
+					w.SetErr(fmt.Errorf("invalid pointer type %T for field o.Filter[i1]", ptr))
+				}
+			}
 			if err := w.ReadPointer(&o.Filter[i1], _s_vFilter, _ptr_vFilter); err != nil {
 				return err
 			}
@@ -3448,7 +3673,18 @@ func (o *xxx_CreateBrowseOperation) UnmarshalNDRResponse(ctx context.Context, w 
 			}
 			return nil
 		})
-		_s_pphBrowser := func(ptr interface{}) { o.Browser = *ptr.(**opchda.Browser) }
+		_s_pphBrowser := func(ptr any) {
+			switch ptr := ptr.(type) {
+			case **opchda.Browser:
+				if ptr == nil {
+					o.Browser = nil
+				} else {
+					o.Browser = *ptr
+				}
+			default:
+				w.SetErr(fmt.Errorf("invalid pointer type %T for field o.Browser", ptr))
+			}
+		}
 		if err := w.ReadPointer(&o.Browser, _s_pphBrowser, _ptr_pphBrowser); err != nil {
 			return err
 		}
@@ -3479,7 +3715,18 @@ func (o *xxx_CreateBrowseOperation) UnmarshalNDRResponse(ctx context.Context, w 
 			}
 			return nil
 		})
-		_s_ppErrors := func(ptr interface{}) { o.Errors = *ptr.(*[]int32) }
+		_s_ppErrors := func(ptr any) {
+			switch ptr := ptr.(type) {
+			case *[]int32:
+				if ptr == nil {
+					o.Errors = nil
+				} else {
+					o.Errors = *ptr
+				}
+			default:
+				w.SetErr(fmt.Errorf("invalid pointer type %T for field o.Errors", ptr))
+			}
+		}
 		if err := w.ReadPointer(&o.Errors, _s_ppErrors, _ptr_ppErrors); err != nil {
 			return err
 		}

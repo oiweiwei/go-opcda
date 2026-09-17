@@ -5,42 +5,18 @@ package opcae
 import (
 	"context"
 	"fmt"
-	"strings"
-	"unicode/utf16"
 
-	dcerpc "github.com/oiweiwei/go-msrpc/dcerpc"
-	uuid "github.com/oiweiwei/go-msrpc/midl/uuid"
-	dcom "github.com/oiweiwei/go-msrpc/msrpc/dcom"
+	"github.com/oiweiwei/go-msrpc/dcerpc"
+	"github.com/oiweiwei/go-msrpc/msrpc/dcom"
 	dcom_client "github.com/oiweiwei/go-msrpc/msrpc/dcom/client"
 	iremunknown "github.com/oiweiwei/go-msrpc/msrpc/dcom/iremunknown/v0"
 	iremunknown2 "github.com/oiweiwei/go-msrpc/msrpc/dcom/iremunknown2/v0"
-	ndr "github.com/oiweiwei/go-msrpc/ndr"
 	iopceventareabrowser "github.com/oiweiwei/go-opcda/opc/opcae/iopceventareabrowser/v0"
 	iopceventserver "github.com/oiweiwei/go-opcda/opc/opcae/iopceventserver/v0"
 	iopceventserver2 "github.com/oiweiwei/go-opcda/opc/opcae/iopceventserver2/v0"
 	iopceventsink "github.com/oiweiwei/go-opcda/opc/opcae/iopceventsink/v0"
 	iopceventsubscriptionmgt "github.com/oiweiwei/go-opcda/opc/opcae/iopceventsubscriptionmgt/v0"
 	iopceventsubscriptionmgt2 "github.com/oiweiwei/go-opcda/opc/opcae/iopceventsubscriptionmgt2/v0"
-)
-
-var (
-	_ = context.Background
-	_ = fmt.Errorf
-	_ = utf16.Encode
-	_ = strings.TrimPrefix
-	_ = ndr.ZeroString
-	_ = (*uuid.UUID)(nil)
-	_ = (*dcerpc.SyntaxID)(nil)
-	_ = dcom_client.GoPackage
-	_ = dcom.GoPackage
-	_ = iremunknown.GoPackage
-	_ = iremunknown2.GoPackage
-	_ = iopceventserver.GoPackage
-	_ = iopceventsubscriptionmgt.GoPackage
-	_ = iopceventareabrowser.GoPackage
-	_ = iopceventsink.GoPackage
-	_ = iopceventserver2.GoPackage
-	_ = iopceventsubscriptionmgt2.GoPackage
 )
 
 var (

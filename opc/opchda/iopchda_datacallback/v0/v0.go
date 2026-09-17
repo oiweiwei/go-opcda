@@ -5,28 +5,13 @@ package iopchda_datacallback
 import (
 	"context"
 	"fmt"
-	"strings"
-	"unicode/utf16"
 
-	dcerpc "github.com/oiweiwei/go-msrpc/dcerpc"
-	uuid "github.com/oiweiwei/go-msrpc/midl/uuid"
-	dcom "github.com/oiweiwei/go-msrpc/msrpc/dcom"
+	"github.com/oiweiwei/go-msrpc/dcerpc"
+	"github.com/oiweiwei/go-msrpc/midl/uuid"
+	"github.com/oiweiwei/go-msrpc/msrpc/dcom"
 	iunknown "github.com/oiweiwei/go-msrpc/msrpc/dcom/iunknown/v0"
-	ndr "github.com/oiweiwei/go-msrpc/ndr"
-	opchda "github.com/oiweiwei/go-opcda/opc/opchda"
-)
-
-var (
-	_ = context.Background
-	_ = fmt.Errorf
-	_ = utf16.Encode
-	_ = strings.TrimPrefix
-	_ = ndr.ZeroString
-	_ = (*uuid.UUID)(nil)
-	_ = (*dcerpc.SyntaxID)(nil)
-	_ = dcom.GoPackage
-	_ = iunknown.GoPackage
-	_ = opchda.GoPackage
+	"github.com/oiweiwei/go-msrpc/ndr"
+	"github.com/oiweiwei/go-opcda/opc/opchda"
 )
 
 var (
@@ -2761,7 +2746,18 @@ func (o *xxx_OnPlaybackOperation) UnmarshalNDRRequest(ctx context.Context, w ndr
 				}
 				return nil
 			})
-			_s_ppItemValues := func(ptr interface{}) { o.ItemValues[i1] = *ptr.(**opchda.Item) }
+			_s_ppItemValues := func(ptr any) {
+				switch ptr := ptr.(type) {
+				case **opchda.Item:
+					if ptr == nil {
+						o.ItemValues[i1] = nil
+					} else {
+						o.ItemValues[i1] = *ptr
+					}
+				default:
+					w.SetErr(fmt.Errorf("invalid pointer type %T for field o.ItemValues[i1]", ptr))
+				}
+			}
 			if err := w.ReadPointer(&o.ItemValues[i1], _s_ppItemValues, _ptr_ppItemValues); err != nil {
 				return err
 			}
