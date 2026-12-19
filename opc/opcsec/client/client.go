@@ -5,34 +5,14 @@ package opcsec
 import (
 	"context"
 	"fmt"
-	"strings"
-	"unicode/utf16"
 
-	dcerpc "github.com/oiweiwei/go-msrpc/dcerpc"
-	uuid "github.com/oiweiwei/go-msrpc/midl/uuid"
-	dcom "github.com/oiweiwei/go-msrpc/msrpc/dcom"
+	"github.com/oiweiwei/go-msrpc/dcerpc"
+	"github.com/oiweiwei/go-msrpc/msrpc/dcom"
 	dcom_client "github.com/oiweiwei/go-msrpc/msrpc/dcom/client"
 	iremunknown "github.com/oiweiwei/go-msrpc/msrpc/dcom/iremunknown/v0"
 	iremunknown2 "github.com/oiweiwei/go-msrpc/msrpc/dcom/iremunknown2/v0"
-	ndr "github.com/oiweiwei/go-msrpc/ndr"
 	iopcsecuritynt "github.com/oiweiwei/go-opcda/opc/opcsec/iopcsecuritynt/v0"
 	iopcsecurityprivate "github.com/oiweiwei/go-opcda/opc/opcsec/iopcsecurityprivate/v0"
-)
-
-var (
-	_ = context.Background
-	_ = fmt.Errorf
-	_ = utf16.Encode
-	_ = strings.TrimPrefix
-	_ = ndr.ZeroString
-	_ = (*uuid.UUID)(nil)
-	_ = (*dcerpc.SyntaxID)(nil)
-	_ = dcom_client.GoPackage
-	_ = dcom.GoPackage
-	_ = iremunknown.GoPackage
-	_ = iremunknown2.GoPackage
-	_ = iopcsecuritynt.GoPackage
-	_ = iopcsecurityprivate.GoPackage
 )
 
 var (

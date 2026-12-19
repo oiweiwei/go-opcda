@@ -5,28 +5,13 @@ package iopceventsink
 import (
 	"context"
 	"fmt"
-	"strings"
-	"unicode/utf16"
 
-	dcerpc "github.com/oiweiwei/go-msrpc/dcerpc"
-	uuid "github.com/oiweiwei/go-msrpc/midl/uuid"
-	dcom "github.com/oiweiwei/go-msrpc/msrpc/dcom"
+	"github.com/oiweiwei/go-msrpc/dcerpc"
+	"github.com/oiweiwei/go-msrpc/midl/uuid"
+	"github.com/oiweiwei/go-msrpc/msrpc/dcom"
 	iunknown "github.com/oiweiwei/go-msrpc/msrpc/dcom/iunknown/v0"
-	ndr "github.com/oiweiwei/go-msrpc/ndr"
-	opcae "github.com/oiweiwei/go-opcda/opc/opcae"
-)
-
-var (
-	_ = context.Background
-	_ = fmt.Errorf
-	_ = utf16.Encode
-	_ = strings.TrimPrefix
-	_ = ndr.ZeroString
-	_ = (*uuid.UUID)(nil)
-	_ = (*dcerpc.SyntaxID)(nil)
-	_ = dcom.GoPackage
-	_ = iunknown.GoPackage
-	_ = opcae.GoPackage
+	"github.com/oiweiwei/go-msrpc/ndr"
+	"github.com/oiweiwei/go-opcda/opc/opcae"
 )
 
 var (

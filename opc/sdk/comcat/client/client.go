@@ -5,38 +5,16 @@ package comcat
 import (
 	"context"
 	"fmt"
-	"strings"
-	"unicode/utf16"
 
-	dcerpc "github.com/oiweiwei/go-msrpc/dcerpc"
-	uuid "github.com/oiweiwei/go-msrpc/midl/uuid"
-	dcom "github.com/oiweiwei/go-msrpc/msrpc/dcom"
+	"github.com/oiweiwei/go-msrpc/dcerpc"
+	"github.com/oiweiwei/go-msrpc/msrpc/dcom"
 	dcom_client "github.com/oiweiwei/go-msrpc/msrpc/dcom/client"
 	iremunknown "github.com/oiweiwei/go-msrpc/msrpc/dcom/iremunknown/v0"
 	iremunknown2 "github.com/oiweiwei/go-msrpc/msrpc/dcom/iremunknown2/v0"
-	ndr "github.com/oiweiwei/go-msrpc/ndr"
 	icatinformation "github.com/oiweiwei/go-opcda/opc/sdk/comcat/icatinformation/v0"
 	icatregister "github.com/oiweiwei/go-opcda/opc/sdk/comcat/icatregister/v0"
 	ienumcategoryinfo "github.com/oiweiwei/go-opcda/opc/sdk/comcat/ienumcategoryinfo/v0"
 	ienumguid "github.com/oiweiwei/go-opcda/opc/sdk/comcat/ienumguid/v0"
-)
-
-var (
-	_ = context.Background
-	_ = fmt.Errorf
-	_ = utf16.Encode
-	_ = strings.TrimPrefix
-	_ = ndr.ZeroString
-	_ = (*uuid.UUID)(nil)
-	_ = (*dcerpc.SyntaxID)(nil)
-	_ = dcom_client.GoPackage
-	_ = dcom.GoPackage
-	_ = iremunknown.GoPackage
-	_ = iremunknown2.GoPackage
-	_ = ienumguid.GoPackage
-	_ = ienumcategoryinfo.GoPackage
-	_ = icatinformation.GoPackage
-	_ = icatregister.GoPackage
 )
 
 var (

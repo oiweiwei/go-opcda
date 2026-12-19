@@ -5,28 +5,13 @@ package ienumopcitemattributes
 import (
 	"context"
 	"fmt"
-	"strings"
-	"unicode/utf16"
 
-	dcerpc "github.com/oiweiwei/go-msrpc/dcerpc"
-	uuid "github.com/oiweiwei/go-msrpc/midl/uuid"
-	dcom "github.com/oiweiwei/go-msrpc/msrpc/dcom"
+	"github.com/oiweiwei/go-msrpc/dcerpc"
+	"github.com/oiweiwei/go-msrpc/midl/uuid"
+	"github.com/oiweiwei/go-msrpc/msrpc/dcom"
 	iunknown "github.com/oiweiwei/go-msrpc/msrpc/dcom/iunknown/v0"
-	ndr "github.com/oiweiwei/go-msrpc/ndr"
-	opcda "github.com/oiweiwei/go-opcda/opc/opcda"
-)
-
-var (
-	_ = context.Background
-	_ = fmt.Errorf
-	_ = utf16.Encode
-	_ = strings.TrimPrefix
-	_ = ndr.ZeroString
-	_ = (*uuid.UUID)(nil)
-	_ = (*dcerpc.SyntaxID)(nil)
-	_ = dcom.GoPackage
-	_ = iunknown.GoPackage
-	_ = opcda.GoPackage
+	"github.com/oiweiwei/go-msrpc/ndr"
+	"github.com/oiweiwei/go-opcda/opc/opcda"
 )
 
 var (
@@ -408,7 +393,18 @@ func (o *xxx_NextOperation) UnmarshalNDRResponse(ctx context.Context, w ndr.Read
 			}
 			return nil
 		})
-		_s_ppItemArray := func(ptr interface{}) { o.ItemArray = *ptr.(*[]*opcda.ItemAttributes) }
+		_s_ppItemArray := func(ptr any) {
+			switch ptr := ptr.(type) {
+			case *[]*opcda.ItemAttributes:
+				if ptr == nil {
+					o.ItemArray = nil
+				} else {
+					o.ItemArray = *ptr
+				}
+			default:
+				w.SetErr(fmt.Errorf("invalid pointer type %T for field o.ItemArray", ptr))
+			}
+		}
 		if err := w.ReadPointer(&o.ItemArray, _s_ppItemArray, _ptr_ppItemArray); err != nil {
 			return err
 		}
@@ -1098,7 +1094,18 @@ func (o *xxx_CloneOperation) UnmarshalNDRResponse(ctx context.Context, w ndr.Rea
 			}
 			return nil
 		})
-		_s_ppEnumItemAttributes := func(ptr interface{}) { o.EnumItemAttributes = *ptr.(**opcda.IEnumOPCItemAttributes) }
+		_s_ppEnumItemAttributes := func(ptr any) {
+			switch ptr := ptr.(type) {
+			case **opcda.IEnumOPCItemAttributes:
+				if ptr == nil {
+					o.EnumItemAttributes = nil
+				} else {
+					o.EnumItemAttributes = *ptr
+				}
+			default:
+				w.SetErr(fmt.Errorf("invalid pointer type %T for field o.EnumItemAttributes", ptr))
+			}
+		}
 		if err := w.ReadPointer(&o.EnumItemAttributes, _s_ppEnumItemAttributes, _ptr_ppEnumItemAttributes); err != nil {
 			return err
 		}

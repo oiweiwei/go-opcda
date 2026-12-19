@@ -5,26 +5,12 @@ package iopceventsubscriptionmgt
 import (
 	"context"
 	"fmt"
-	"strings"
-	"unicode/utf16"
 
-	dcerpc "github.com/oiweiwei/go-msrpc/dcerpc"
-	uuid "github.com/oiweiwei/go-msrpc/midl/uuid"
-	dcom "github.com/oiweiwei/go-msrpc/msrpc/dcom"
+	"github.com/oiweiwei/go-msrpc/dcerpc"
+	"github.com/oiweiwei/go-msrpc/midl/uuid"
+	"github.com/oiweiwei/go-msrpc/msrpc/dcom"
 	iunknown "github.com/oiweiwei/go-msrpc/msrpc/dcom/iunknown/v0"
-	ndr "github.com/oiweiwei/go-msrpc/ndr"
-)
-
-var (
-	_ = context.Background
-	_ = fmt.Errorf
-	_ = utf16.Encode
-	_ = strings.TrimPrefix
-	_ = ndr.ZeroString
-	_ = (*uuid.UUID)(nil)
-	_ = (*dcerpc.SyntaxID)(nil)
-	_ = dcom.GoPackage
-	_ = iunknown.GoPackage
+	"github.com/oiweiwei/go-msrpc/ndr"
 )
 
 var (
@@ -579,7 +565,18 @@ func (o *xxx_SetFilterOperation) UnmarshalNDRRequest(ctx context.Context, w ndr.
 				}
 				return nil
 			})
-			_s_pszAreaList := func(ptr interface{}) { o.AreaList[i1] = *ptr.(*string) }
+			_s_pszAreaList := func(ptr any) {
+				switch ptr := ptr.(type) {
+				case *string:
+					if ptr == nil {
+						o.AreaList[i1] = ""
+					} else {
+						o.AreaList[i1] = *ptr
+					}
+				default:
+					w.SetErr(fmt.Errorf("invalid pointer type %T for field o.AreaList[i1]", ptr))
+				}
+			}
 			if err := w.ReadPointer(&o.AreaList[i1], _s_pszAreaList, _ptr_pszAreaList); err != nil {
 				return err
 			}
@@ -616,7 +613,18 @@ func (o *xxx_SetFilterOperation) UnmarshalNDRRequest(ctx context.Context, w ndr.
 				}
 				return nil
 			})
-			_s_pszSourceList := func(ptr interface{}) { o.SourceList[i1] = *ptr.(*string) }
+			_s_pszSourceList := func(ptr any) {
+				switch ptr := ptr.(type) {
+				case *string:
+					if ptr == nil {
+						o.SourceList[i1] = ""
+					} else {
+						o.SourceList[i1] = *ptr
+					}
+				default:
+					w.SetErr(fmt.Errorf("invalid pointer type %T for field o.SourceList[i1]", ptr))
+				}
+			}
 			if err := w.ReadPointer(&o.SourceList[i1], _s_pszSourceList, _ptr_pszSourceList); err != nil {
 				return err
 			}
@@ -1139,7 +1147,18 @@ func (o *xxx_GetFilterOperation) UnmarshalNDRResponse(ctx context.Context, w ndr
 			}
 			return nil
 		})
-		_s_ppdwEventCategories := func(ptr interface{}) { o.EventCategories = *ptr.(*[]uint32) }
+		_s_ppdwEventCategories := func(ptr any) {
+			switch ptr := ptr.(type) {
+			case *[]uint32:
+				if ptr == nil {
+					o.EventCategories = nil
+				} else {
+					o.EventCategories = *ptr
+				}
+			default:
+				w.SetErr(fmt.Errorf("invalid pointer type %T for field o.EventCategories", ptr))
+			}
+		}
 		if err := w.ReadPointer(&o.EventCategories, _s_ppdwEventCategories, _ptr_ppdwEventCategories); err != nil {
 			return err
 		}
@@ -1188,14 +1207,36 @@ func (o *xxx_GetFilterOperation) UnmarshalNDRResponse(ctx context.Context, w ndr
 					}
 					return nil
 				})
-				_s_ppszAreaList := func(ptr interface{}) { o.AreaList[i1] = *ptr.(*string) }
+				_s_ppszAreaList := func(ptr any) {
+					switch ptr := ptr.(type) {
+					case *string:
+						if ptr == nil {
+							o.AreaList[i1] = ""
+						} else {
+							o.AreaList[i1] = *ptr
+						}
+					default:
+						w.SetErr(fmt.Errorf("invalid pointer type %T for field o.AreaList[i1]", ptr))
+					}
+				}
 				if err := w.ReadPointer(&o.AreaList[i1], _s_ppszAreaList, _ptr_ppszAreaList); err != nil {
 					return err
 				}
 			}
 			return nil
 		})
-		_s_ppszAreaList := func(ptr interface{}) { o.AreaList = *ptr.(*[]string) }
+		_s_ppszAreaList := func(ptr any) {
+			switch ptr := ptr.(type) {
+			case *[]string:
+				if ptr == nil {
+					o.AreaList = nil
+				} else {
+					o.AreaList = *ptr
+				}
+			default:
+				w.SetErr(fmt.Errorf("invalid pointer type %T for field o.AreaList", ptr))
+			}
+		}
 		if err := w.ReadPointer(&o.AreaList, _s_ppszAreaList, _ptr_ppszAreaList); err != nil {
 			return err
 		}
@@ -1232,14 +1273,36 @@ func (o *xxx_GetFilterOperation) UnmarshalNDRResponse(ctx context.Context, w ndr
 					}
 					return nil
 				})
-				_s_ppszSourceList := func(ptr interface{}) { o.SourceList[i1] = *ptr.(*string) }
+				_s_ppszSourceList := func(ptr any) {
+					switch ptr := ptr.(type) {
+					case *string:
+						if ptr == nil {
+							o.SourceList[i1] = ""
+						} else {
+							o.SourceList[i1] = *ptr
+						}
+					default:
+						w.SetErr(fmt.Errorf("invalid pointer type %T for field o.SourceList[i1]", ptr))
+					}
+				}
 				if err := w.ReadPointer(&o.SourceList[i1], _s_ppszSourceList, _ptr_ppszSourceList); err != nil {
 					return err
 				}
 			}
 			return nil
 		})
-		_s_ppszSourceList := func(ptr interface{}) { o.SourceList = *ptr.(*[]string) }
+		_s_ppszSourceList := func(ptr any) {
+			switch ptr := ptr.(type) {
+			case *[]string:
+				if ptr == nil {
+					o.SourceList = nil
+				} else {
+					o.SourceList = *ptr
+				}
+			default:
+				w.SetErr(fmt.Errorf("invalid pointer type %T for field o.SourceList", ptr))
+			}
+		}
 		if err := w.ReadPointer(&o.SourceList, _s_ppszSourceList, _ptr_ppszSourceList); err != nil {
 			return err
 		}
@@ -1864,7 +1927,18 @@ func (o *xxx_GetReturnedAttributesOperation) UnmarshalNDRResponse(ctx context.Co
 			}
 			return nil
 		})
-		_s_ppdwAttributeIDs := func(ptr interface{}) { o.AttributeIDs = *ptr.(*[]uint32) }
+		_s_ppdwAttributeIDs := func(ptr any) {
+			switch ptr := ptr.(type) {
+			case *[]uint32:
+				if ptr == nil {
+					o.AttributeIDs = nil
+				} else {
+					o.AttributeIDs = *ptr
+				}
+			default:
+				w.SetErr(fmt.Errorf("invalid pointer type %T for field o.AttributeIDs", ptr))
+			}
+		}
 		if err := w.ReadPointer(&o.AttributeIDs, _s_ppdwAttributeIDs, _ptr_ppdwAttributeIDs); err != nil {
 			return err
 		}
@@ -2864,9 +2938,20 @@ func (o *xxx_SetStateOperation) UnmarshalNDRRequest(ctx context.Context, w ndr.R
 			o.Active = _bActive != 0
 			return nil
 		})
-		_s_pbActive := func(ptr interface{}) { o.Active = *ptr.(*bool) }
+		_s_pbActive := func(ptr any) {
+			switch ptr := ptr.(type) {
+			case *bool:
+				if ptr == nil {
+					o.Active = false
+				} else {
+					o.Active = *ptr
+				}
+			default:
+				w.SetErr(fmt.Errorf("invalid pointer type %T for field o.Active", ptr))
+			}
+		}
 		_m_pbActive := func() { o.NullMask |= SetStateNullMaskActive }
-		if err := w.ReadPointerWithHook(&o.Active, ndr.PointerHook{_s_pbActive, _m_pbActive}, _ptr_pbActive); err != nil {
+		if err := w.ReadPointerWithHook(&o.Active, ndr.PointerHook{OnSet: _s_pbActive, OnNull: _m_pbActive}, _ptr_pbActive); err != nil {
 			return err
 		}
 		if err := w.ReadDeferred(); err != nil {
@@ -2881,9 +2966,20 @@ func (o *xxx_SetStateOperation) UnmarshalNDRRequest(ctx context.Context, w ndr.R
 			}
 			return nil
 		})
-		_s_pdwBufferTime := func(ptr interface{}) { o.BufferTime = *ptr.(*uint32) }
+		_s_pdwBufferTime := func(ptr any) {
+			switch ptr := ptr.(type) {
+			case *uint32:
+				if ptr == nil {
+					o.BufferTime = uint32(0)
+				} else {
+					o.BufferTime = *ptr
+				}
+			default:
+				w.SetErr(fmt.Errorf("invalid pointer type %T for field o.BufferTime", ptr))
+			}
+		}
 		_m_pdwBufferTime := func() { o.NullMask |= SetStateNullMaskBufferTime }
-		if err := w.ReadPointerWithHook(&o.BufferTime, ndr.PointerHook{_s_pdwBufferTime, _m_pdwBufferTime}, _ptr_pdwBufferTime); err != nil {
+		if err := w.ReadPointerWithHook(&o.BufferTime, ndr.PointerHook{OnSet: _s_pdwBufferTime, OnNull: _m_pdwBufferTime}, _ptr_pdwBufferTime); err != nil {
 			return err
 		}
 		if err := w.ReadDeferred(); err != nil {
@@ -2898,9 +2994,20 @@ func (o *xxx_SetStateOperation) UnmarshalNDRRequest(ctx context.Context, w ndr.R
 			}
 			return nil
 		})
-		_s_pdwMaxSize := func(ptr interface{}) { o.MaxSize = *ptr.(*uint32) }
+		_s_pdwMaxSize := func(ptr any) {
+			switch ptr := ptr.(type) {
+			case *uint32:
+				if ptr == nil {
+					o.MaxSize = uint32(0)
+				} else {
+					o.MaxSize = *ptr
+				}
+			default:
+				w.SetErr(fmt.Errorf("invalid pointer type %T for field o.MaxSize", ptr))
+			}
+		}
 		_m_pdwMaxSize := func() { o.NullMask |= SetStateNullMaskMaxSize }
-		if err := w.ReadPointerWithHook(&o.MaxSize, ndr.PointerHook{_s_pdwMaxSize, _m_pdwMaxSize}, _ptr_pdwMaxSize); err != nil {
+		if err := w.ReadPointerWithHook(&o.MaxSize, ndr.PointerHook{OnSet: _s_pdwMaxSize, OnNull: _m_pdwMaxSize}, _ptr_pdwMaxSize); err != nil {
 			return err
 		}
 		if err := w.ReadDeferred(); err != nil {

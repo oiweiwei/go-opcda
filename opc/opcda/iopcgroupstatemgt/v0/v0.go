@@ -5,26 +5,12 @@ package iopcgroupstatemgt
 import (
 	"context"
 	"fmt"
-	"strings"
-	"unicode/utf16"
 
-	dcerpc "github.com/oiweiwei/go-msrpc/dcerpc"
-	uuid "github.com/oiweiwei/go-msrpc/midl/uuid"
-	dcom "github.com/oiweiwei/go-msrpc/msrpc/dcom"
+	"github.com/oiweiwei/go-msrpc/dcerpc"
+	"github.com/oiweiwei/go-msrpc/midl/uuid"
+	"github.com/oiweiwei/go-msrpc/msrpc/dcom"
 	iunknown "github.com/oiweiwei/go-msrpc/msrpc/dcom/iunknown/v0"
-	ndr "github.com/oiweiwei/go-msrpc/ndr"
-)
-
-var (
-	_ = context.Background
-	_ = fmt.Errorf
-	_ = utf16.Encode
-	_ = strings.TrimPrefix
-	_ = ndr.ZeroString
-	_ = (*uuid.UUID)(nil)
-	_ = (*dcerpc.SyntaxID)(nil)
-	_ = dcom.GoPackage
-	_ = iunknown.GoPackage
+	"github.com/oiweiwei/go-msrpc/ndr"
 )
 
 var (
@@ -410,7 +396,18 @@ func (o *xxx_GetStateOperation) UnmarshalNDRResponse(ctx context.Context, w ndr.
 			}
 			return nil
 		})
-		_s_ppName := func(ptr interface{}) { o.Name = *ptr.(*string) }
+		_s_ppName := func(ptr any) {
+			switch ptr := ptr.(type) {
+			case *string:
+				if ptr == nil {
+					o.Name = ""
+				} else {
+					o.Name = *ptr
+				}
+			default:
+				w.SetErr(fmt.Errorf("invalid pointer type %T for field o.Name", ptr))
+			}
+		}
 		if err := w.ReadPointer(&o.Name, _s_ppName, _ptr_ppName); err != nil {
 			return err
 		}
@@ -794,9 +791,20 @@ func (o *xxx_SetStateOperation) UnmarshalNDRRequest(ctx context.Context, w ndr.R
 			}
 			return nil
 		})
-		_s_pRequestedUpdateRate := func(ptr interface{}) { o.RequestedUpdateRate = *ptr.(*uint32) }
+		_s_pRequestedUpdateRate := func(ptr any) {
+			switch ptr := ptr.(type) {
+			case *uint32:
+				if ptr == nil {
+					o.RequestedUpdateRate = uint32(0)
+				} else {
+					o.RequestedUpdateRate = *ptr
+				}
+			default:
+				w.SetErr(fmt.Errorf("invalid pointer type %T for field o.RequestedUpdateRate", ptr))
+			}
+		}
 		_m_pRequestedUpdateRate := func() { o.NullMask |= SetStateNullMaskRequestedUpdateRate }
-		if err := w.ReadPointerWithHook(&o.RequestedUpdateRate, ndr.PointerHook{_s_pRequestedUpdateRate, _m_pRequestedUpdateRate}, _ptr_pRequestedUpdateRate); err != nil {
+		if err := w.ReadPointerWithHook(&o.RequestedUpdateRate, ndr.PointerHook{OnSet: _s_pRequestedUpdateRate, OnNull: _m_pRequestedUpdateRate}, _ptr_pRequestedUpdateRate); err != nil {
 			return err
 		}
 		if err := w.ReadDeferred(); err != nil {
@@ -813,9 +821,20 @@ func (o *xxx_SetStateOperation) UnmarshalNDRRequest(ctx context.Context, w ndr.R
 			o.Active = _bActive != 0
 			return nil
 		})
-		_s_pActive := func(ptr interface{}) { o.Active = *ptr.(*bool) }
+		_s_pActive := func(ptr any) {
+			switch ptr := ptr.(type) {
+			case *bool:
+				if ptr == nil {
+					o.Active = false
+				} else {
+					o.Active = *ptr
+				}
+			default:
+				w.SetErr(fmt.Errorf("invalid pointer type %T for field o.Active", ptr))
+			}
+		}
 		_m_pActive := func() { o.NullMask |= SetStateNullMaskActive }
-		if err := w.ReadPointerWithHook(&o.Active, ndr.PointerHook{_s_pActive, _m_pActive}, _ptr_pActive); err != nil {
+		if err := w.ReadPointerWithHook(&o.Active, ndr.PointerHook{OnSet: _s_pActive, OnNull: _m_pActive}, _ptr_pActive); err != nil {
 			return err
 		}
 		if err := w.ReadDeferred(); err != nil {
@@ -830,9 +849,20 @@ func (o *xxx_SetStateOperation) UnmarshalNDRRequest(ctx context.Context, w ndr.R
 			}
 			return nil
 		})
-		_s_pTimeBias := func(ptr interface{}) { o.TimeBias = *ptr.(*int32) }
+		_s_pTimeBias := func(ptr any) {
+			switch ptr := ptr.(type) {
+			case *int32:
+				if ptr == nil {
+					o.TimeBias = int32(0)
+				} else {
+					o.TimeBias = *ptr
+				}
+			default:
+				w.SetErr(fmt.Errorf("invalid pointer type %T for field o.TimeBias", ptr))
+			}
+		}
 		_m_pTimeBias := func() { o.NullMask |= SetStateNullMaskTimeBias }
-		if err := w.ReadPointerWithHook(&o.TimeBias, ndr.PointerHook{_s_pTimeBias, _m_pTimeBias}, _ptr_pTimeBias); err != nil {
+		if err := w.ReadPointerWithHook(&o.TimeBias, ndr.PointerHook{OnSet: _s_pTimeBias, OnNull: _m_pTimeBias}, _ptr_pTimeBias); err != nil {
 			return err
 		}
 		if err := w.ReadDeferred(); err != nil {
@@ -847,9 +877,20 @@ func (o *xxx_SetStateOperation) UnmarshalNDRRequest(ctx context.Context, w ndr.R
 			}
 			return nil
 		})
-		_s_pPercentDeadband := func(ptr interface{}) { o.PercentDeadband = *ptr.(*float32) }
+		_s_pPercentDeadband := func(ptr any) {
+			switch ptr := ptr.(type) {
+			case *float32:
+				if ptr == nil {
+					o.PercentDeadband = float32(0)
+				} else {
+					o.PercentDeadband = *ptr
+				}
+			default:
+				w.SetErr(fmt.Errorf("invalid pointer type %T for field o.PercentDeadband", ptr))
+			}
+		}
 		_m_pPercentDeadband := func() { o.NullMask |= SetStateNullMaskPercentDeadband }
-		if err := w.ReadPointerWithHook(&o.PercentDeadband, ndr.PointerHook{_s_pPercentDeadband, _m_pPercentDeadband}, _ptr_pPercentDeadband); err != nil {
+		if err := w.ReadPointerWithHook(&o.PercentDeadband, ndr.PointerHook{OnSet: _s_pPercentDeadband, OnNull: _m_pPercentDeadband}, _ptr_pPercentDeadband); err != nil {
 			return err
 		}
 		if err := w.ReadDeferred(); err != nil {
@@ -864,9 +905,20 @@ func (o *xxx_SetStateOperation) UnmarshalNDRRequest(ctx context.Context, w ndr.R
 			}
 			return nil
 		})
-		_s_pLCID := func(ptr interface{}) { o.LCID = *ptr.(*uint32) }
+		_s_pLCID := func(ptr any) {
+			switch ptr := ptr.(type) {
+			case *uint32:
+				if ptr == nil {
+					o.LCID = uint32(0)
+				} else {
+					o.LCID = *ptr
+				}
+			default:
+				w.SetErr(fmt.Errorf("invalid pointer type %T for field o.LCID", ptr))
+			}
+		}
 		_m_pLCID := func() { o.NullMask |= SetStateNullMaskLCID }
-		if err := w.ReadPointerWithHook(&o.LCID, ndr.PointerHook{_s_pLCID, _m_pLCID}, _ptr_pLCID); err != nil {
+		if err := w.ReadPointerWithHook(&o.LCID, ndr.PointerHook{OnSet: _s_pLCID, OnNull: _m_pLCID}, _ptr_pLCID); err != nil {
 			return err
 		}
 		if err := w.ReadDeferred(); err != nil {
@@ -881,9 +933,20 @@ func (o *xxx_SetStateOperation) UnmarshalNDRRequest(ctx context.Context, w ndr.R
 			}
 			return nil
 		})
-		_s_phClientGroup := func(ptr interface{}) { o.ClientGroup = *ptr.(*uint32) }
+		_s_phClientGroup := func(ptr any) {
+			switch ptr := ptr.(type) {
+			case *uint32:
+				if ptr == nil {
+					o.ClientGroup = uint32(0)
+				} else {
+					o.ClientGroup = *ptr
+				}
+			default:
+				w.SetErr(fmt.Errorf("invalid pointer type %T for field o.ClientGroup", ptr))
+			}
+		}
 		_m_phClientGroup := func() { o.NullMask |= SetStateNullMaskClientGroup }
-		if err := w.ReadPointerWithHook(&o.ClientGroup, ndr.PointerHook{_s_phClientGroup, _m_phClientGroup}, _ptr_phClientGroup); err != nil {
+		if err := w.ReadPointerWithHook(&o.ClientGroup, ndr.PointerHook{OnSet: _s_phClientGroup, OnNull: _m_phClientGroup}, _ptr_phClientGroup); err != nil {
 			return err
 		}
 		if err := w.ReadDeferred(); err != nil {
@@ -1486,7 +1549,18 @@ func (o *xxx_CloneGroupOperation) UnmarshalNDRResponse(ctx context.Context, w nd
 			}
 			return nil
 		})
-		_s_ppUnk := func(ptr interface{}) { o.Unknown = *ptr.(**dcom.Unknown) }
+		_s_ppUnk := func(ptr any) {
+			switch ptr := ptr.(type) {
+			case **dcom.Unknown:
+				if ptr == nil {
+					o.Unknown = nil
+				} else {
+					o.Unknown = *ptr
+				}
+			default:
+				w.SetErr(fmt.Errorf("invalid pointer type %T for field o.Unknown", ptr))
+			}
+		}
 		if err := w.ReadPointer(&o.Unknown, _s_ppUnk, _ptr_ppUnk); err != nil {
 			return err
 		}

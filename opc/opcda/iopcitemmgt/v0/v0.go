@@ -5,28 +5,13 @@ package iopcitemmgt
 import (
 	"context"
 	"fmt"
-	"strings"
-	"unicode/utf16"
 
-	dcerpc "github.com/oiweiwei/go-msrpc/dcerpc"
-	uuid "github.com/oiweiwei/go-msrpc/midl/uuid"
-	dcom "github.com/oiweiwei/go-msrpc/msrpc/dcom"
+	"github.com/oiweiwei/go-msrpc/dcerpc"
+	"github.com/oiweiwei/go-msrpc/midl/uuid"
+	"github.com/oiweiwei/go-msrpc/msrpc/dcom"
 	iunknown "github.com/oiweiwei/go-msrpc/msrpc/dcom/iunknown/v0"
-	ndr "github.com/oiweiwei/go-msrpc/ndr"
-	opcda "github.com/oiweiwei/go-opcda/opc/opcda"
-)
-
-var (
-	_ = context.Background
-	_ = fmt.Errorf
-	_ = utf16.Encode
-	_ = strings.TrimPrefix
-	_ = ndr.ZeroString
-	_ = (*uuid.UUID)(nil)
-	_ = (*dcerpc.SyntaxID)(nil)
-	_ = dcom.GoPackage
-	_ = iunknown.GoPackage
-	_ = opcda.GoPackage
+	"github.com/oiweiwei/go-msrpc/ndr"
+	"github.com/oiweiwei/go-opcda/opc/opcda"
 )
 
 var (
@@ -571,7 +556,18 @@ func (o *xxx_AddItemsOperation) UnmarshalNDRResponse(ctx context.Context, w ndr.
 			}
 			return nil
 		})
-		_s_ppAddResults := func(ptr interface{}) { o.AddResults = *ptr.(*[]*opcda.ItemResult) }
+		_s_ppAddResults := func(ptr any) {
+			switch ptr := ptr.(type) {
+			case *[]*opcda.ItemResult:
+				if ptr == nil {
+					o.AddResults = nil
+				} else {
+					o.AddResults = *ptr
+				}
+			default:
+				w.SetErr(fmt.Errorf("invalid pointer type %T for field o.AddResults", ptr))
+			}
+		}
 		if err := w.ReadPointer(&o.AddResults, _s_ppAddResults, _ptr_ppAddResults); err != nil {
 			return err
 		}
@@ -602,7 +598,18 @@ func (o *xxx_AddItemsOperation) UnmarshalNDRResponse(ctx context.Context, w ndr.
 			}
 			return nil
 		})
-		_s_ppErrors := func(ptr interface{}) { o.Errors = *ptr.(*[]int32) }
+		_s_ppErrors := func(ptr any) {
+			switch ptr := ptr.(type) {
+			case *[]int32:
+				if ptr == nil {
+					o.Errors = nil
+				} else {
+					o.Errors = *ptr
+				}
+			default:
+				w.SetErr(fmt.Errorf("invalid pointer type %T for field o.Errors", ptr))
+			}
+		}
 		if err := w.ReadPointer(&o.Errors, _s_ppErrors, _ptr_ppErrors); err != nil {
 			return err
 		}
@@ -1052,7 +1059,18 @@ func (o *xxx_ValidateItemsOperation) UnmarshalNDRResponse(ctx context.Context, w
 			}
 			return nil
 		})
-		_s_ppValidationResults := func(ptr interface{}) { o.ValidationResults = *ptr.(*[]*opcda.ItemResult) }
+		_s_ppValidationResults := func(ptr any) {
+			switch ptr := ptr.(type) {
+			case *[]*opcda.ItemResult:
+				if ptr == nil {
+					o.ValidationResults = nil
+				} else {
+					o.ValidationResults = *ptr
+				}
+			default:
+				w.SetErr(fmt.Errorf("invalid pointer type %T for field o.ValidationResults", ptr))
+			}
+		}
 		if err := w.ReadPointer(&o.ValidationResults, _s_ppValidationResults, _ptr_ppValidationResults); err != nil {
 			return err
 		}
@@ -1083,7 +1101,18 @@ func (o *xxx_ValidateItemsOperation) UnmarshalNDRResponse(ctx context.Context, w
 			}
 			return nil
 		})
-		_s_ppErrors := func(ptr interface{}) { o.Errors = *ptr.(*[]int32) }
+		_s_ppErrors := func(ptr any) {
+			switch ptr := ptr.(type) {
+			case *[]int32:
+				if ptr == nil {
+					o.Errors = nil
+				} else {
+					o.Errors = *ptr
+				}
+			default:
+				w.SetErr(fmt.Errorf("invalid pointer type %T for field o.Errors", ptr))
+			}
+		}
 		if err := w.ReadPointer(&o.Errors, _s_ppErrors, _ptr_ppErrors); err != nil {
 			return err
 		}
@@ -1451,7 +1480,18 @@ func (o *xxx_RemoveItemsOperation) UnmarshalNDRResponse(ctx context.Context, w n
 			}
 			return nil
 		})
-		_s_ppErrors := func(ptr interface{}) { o.Errors = *ptr.(*[]int32) }
+		_s_ppErrors := func(ptr any) {
+			switch ptr := ptr.(type) {
+			case *[]int32:
+				if ptr == nil {
+					o.Errors = nil
+				} else {
+					o.Errors = *ptr
+				}
+			default:
+				w.SetErr(fmt.Errorf("invalid pointer type %T for field o.Errors", ptr))
+			}
+		}
 		if err := w.ReadPointer(&o.Errors, _s_ppErrors, _ptr_ppErrors); err != nil {
 			return err
 		}
@@ -1834,7 +1874,18 @@ func (o *xxx_SetActiveStateOperation) UnmarshalNDRResponse(ctx context.Context, 
 			}
 			return nil
 		})
-		_s_ppErrors := func(ptr interface{}) { o.Errors = *ptr.(*[]int32) }
+		_s_ppErrors := func(ptr any) {
+			switch ptr := ptr.(type) {
+			case *[]int32:
+				if ptr == nil {
+					o.Errors = nil
+				} else {
+					o.Errors = *ptr
+				}
+			default:
+				w.SetErr(fmt.Errorf("invalid pointer type %T for field o.Errors", ptr))
+			}
+		}
 		if err := w.ReadPointer(&o.Errors, _s_ppErrors, _ptr_ppErrors); err != nil {
 			return err
 		}
@@ -2248,7 +2299,18 @@ func (o *xxx_SetClientHandlesOperation) UnmarshalNDRResponse(ctx context.Context
 			}
 			return nil
 		})
-		_s_ppErrors := func(ptr interface{}) { o.Errors = *ptr.(*[]int32) }
+		_s_ppErrors := func(ptr any) {
+			switch ptr := ptr.(type) {
+			case *[]int32:
+				if ptr == nil {
+					o.Errors = nil
+				} else {
+					o.Errors = *ptr
+				}
+			default:
+				w.SetErr(fmt.Errorf("invalid pointer type %T for field o.Errors", ptr))
+			}
+		}
 		if err := w.ReadPointer(&o.Errors, _s_ppErrors, _ptr_ppErrors); err != nil {
 			return err
 		}
@@ -2662,7 +2724,18 @@ func (o *xxx_SetDataTypesOperation) UnmarshalNDRResponse(ctx context.Context, w 
 			}
 			return nil
 		})
-		_s_ppErrors := func(ptr interface{}) { o.Errors = *ptr.(*[]int32) }
+		_s_ppErrors := func(ptr any) {
+			switch ptr := ptr.(type) {
+			case *[]int32:
+				if ptr == nil {
+					o.Errors = nil
+				} else {
+					o.Errors = *ptr
+				}
+			default:
+				w.SetErr(fmt.Errorf("invalid pointer type %T for field o.Errors", ptr))
+			}
+		}
 		if err := w.ReadPointer(&o.Errors, _s_ppErrors, _ptr_ppErrors); err != nil {
 			return err
 		}
@@ -2963,7 +3036,18 @@ func (o *xxx_CreateEnumeratorOperation) UnmarshalNDRResponse(ctx context.Context
 			}
 			return nil
 		})
-		_s_ppUnk := func(ptr interface{}) { o.Unknown = *ptr.(**dcom.Unknown) }
+		_s_ppUnk := func(ptr any) {
+			switch ptr := ptr.(type) {
+			case **dcom.Unknown:
+				if ptr == nil {
+					o.Unknown = nil
+				} else {
+					o.Unknown = *ptr
+				}
+			default:
+				w.SetErr(fmt.Errorf("invalid pointer type %T for field o.Unknown", ptr))
+			}
+		}
 		if err := w.ReadPointer(&o.Unknown, _s_ppUnk, _ptr_ppUnk); err != nil {
 			return err
 		}

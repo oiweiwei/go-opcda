@@ -5,30 +5,14 @@ package icatinformation
 import (
 	"context"
 	"fmt"
-	"strings"
-	"unicode/utf16"
 
-	dcerpc "github.com/oiweiwei/go-msrpc/dcerpc"
-	uuid "github.com/oiweiwei/go-msrpc/midl/uuid"
-	dcom "github.com/oiweiwei/go-msrpc/msrpc/dcom"
+	"github.com/oiweiwei/go-msrpc/dcerpc"
+	"github.com/oiweiwei/go-msrpc/midl/uuid"
+	"github.com/oiweiwei/go-msrpc/msrpc/dcom"
 	iunknown "github.com/oiweiwei/go-msrpc/msrpc/dcom/iunknown/v0"
-	dtyp "github.com/oiweiwei/go-msrpc/msrpc/dtyp"
-	ndr "github.com/oiweiwei/go-msrpc/ndr"
-	comcat "github.com/oiweiwei/go-opcda/opc/sdk/comcat"
-)
-
-var (
-	_ = context.Background
-	_ = fmt.Errorf
-	_ = utf16.Encode
-	_ = strings.TrimPrefix
-	_ = ndr.ZeroString
-	_ = (*uuid.UUID)(nil)
-	_ = (*dcerpc.SyntaxID)(nil)
-	_ = dcom.GoPackage
-	_ = iunknown.GoPackage
-	_ = comcat.GoPackage
-	_ = dtyp.GoPackage
+	"github.com/oiweiwei/go-msrpc/msrpc/dtyp"
+	"github.com/oiweiwei/go-msrpc/ndr"
+	"github.com/oiweiwei/go-opcda/opc/sdk/comcat"
 )
 
 var (
@@ -459,7 +443,18 @@ func (o *xxx_EnumCategoriesOperation) UnmarshalNDRResponse(ctx context.Context, 
 			}
 			return nil
 		})
-		_s_ppenumCategoryInfo := func(ptr interface{}) { o.CategoryInformation = *ptr.(**comcat.IEnumCategoryInformation) }
+		_s_ppenumCategoryInfo := func(ptr any) {
+			switch ptr := ptr.(type) {
+			case **comcat.IEnumCategoryInformation:
+				if ptr == nil {
+					o.CategoryInformation = nil
+				} else {
+					o.CategoryInformation = *ptr
+				}
+			default:
+				w.SetErr(fmt.Errorf("invalid pointer type %T for field o.CategoryInformation", ptr))
+			}
+		}
 		if err := w.ReadPointer(&o.CategoryInformation, _s_ppenumCategoryInfo, _ptr_ppenumCategoryInfo); err != nil {
 			return err
 		}
@@ -744,7 +739,18 @@ func (o *xxx_GetCategoryDescriptionOperation) UnmarshalNDRResponse(ctx context.C
 			}
 			return nil
 		})
-		_s_pszDesc := func(ptr interface{}) { o.Description = *ptr.(*string) }
+		_s_pszDesc := func(ptr any) {
+			switch ptr := ptr.(type) {
+			case *string:
+				if ptr == nil {
+					o.Description = ""
+				} else {
+					o.Description = *ptr
+				}
+			default:
+				w.SetErr(fmt.Errorf("invalid pointer type %T for field o.Description", ptr))
+			}
+		}
 		if err := w.ReadPointer(&o.Description, _s_pszDesc, _ptr_pszDesc); err != nil {
 			return err
 		}
@@ -1148,7 +1154,18 @@ func (o *xxx_EnumClassesOfCategoriesOperation) UnmarshalNDRResponse(ctx context.
 			}
 			return nil
 		})
-		_s_ppenumClsid := func(ptr interface{}) { o.ClassID = *ptr.(**comcat.IEnumClassID) }
+		_s_ppenumClsid := func(ptr any) {
+			switch ptr := ptr.(type) {
+			case **comcat.IEnumClassID:
+				if ptr == nil {
+					o.ClassID = nil
+				} else {
+					o.ClassID = *ptr
+				}
+			default:
+				w.SetErr(fmt.Errorf("invalid pointer type %T for field o.ClassID", ptr))
+			}
+		}
 		if err := w.ReadPointer(&o.ClassID, _s_ppenumClsid, _ptr_ppenumClsid); err != nil {
 			return err
 		}
@@ -1471,7 +1488,18 @@ func (o *xxx_RemoteEnumClassesOfCategoriesOperation) UnmarshalNDRRequest(ctx con
 			}
 			return nil
 		})
-		_s_rgcatidImpl := func(ptr interface{}) { o.CategoryIDsImplemented = *ptr.(*[]*comcat.CategoryID) }
+		_s_rgcatidImpl := func(ptr any) {
+			switch ptr := ptr.(type) {
+			case *[]*comcat.CategoryID:
+				if ptr == nil {
+					o.CategoryIDsImplemented = nil
+				} else {
+					o.CategoryIDsImplemented = *ptr
+				}
+			default:
+				w.SetErr(fmt.Errorf("invalid pointer type %T for field o.CategoryIDsImplemented", ptr))
+			}
+		}
 		if err := w.ReadPointer(&o.CategoryIDsImplemented, _s_rgcatidImpl, _ptr_rgcatidImpl); err != nil {
 			return err
 		}
@@ -1511,7 +1539,18 @@ func (o *xxx_RemoteEnumClassesOfCategoriesOperation) UnmarshalNDRRequest(ctx con
 			}
 			return nil
 		})
-		_s_rgcatidReq := func(ptr interface{}) { o.CategoryIDsRequired = *ptr.(*[]*comcat.CategoryID) }
+		_s_rgcatidReq := func(ptr any) {
+			switch ptr := ptr.(type) {
+			case *[]*comcat.CategoryID:
+				if ptr == nil {
+					o.CategoryIDsRequired = nil
+				} else {
+					o.CategoryIDsRequired = *ptr
+				}
+			default:
+				w.SetErr(fmt.Errorf("invalid pointer type %T for field o.CategoryIDsRequired", ptr))
+			}
+		}
 		if err := w.ReadPointer(&o.CategoryIDsRequired, _s_rgcatidReq, _ptr_rgcatidReq); err != nil {
 			return err
 		}
@@ -1610,7 +1649,18 @@ func (o *xxx_RemoteEnumClassesOfCategoriesOperation) UnmarshalNDRResponse(ctx co
 			}
 			return nil
 		})
-		_s_ppenumClsid := func(ptr interface{}) { o.ClassID = *ptr.(**comcat.IEnumClassID) }
+		_s_ppenumClsid := func(ptr any) {
+			switch ptr := ptr.(type) {
+			case **comcat.IEnumClassID:
+				if ptr == nil {
+					o.ClassID = nil
+				} else {
+					o.ClassID = *ptr
+				}
+			default:
+				w.SetErr(fmt.Errorf("invalid pointer type %T for field o.ClassID", ptr))
+			}
+		}
 		if err := w.ReadPointer(&o.ClassID, _s_ppenumClsid, _ptr_ppenumClsid); err != nil {
 			return err
 		}
@@ -2341,7 +2391,18 @@ func (o *xxx_RemoteIsClassOfCategoriesOperation) UnmarshalNDRRequest(ctx context
 			}
 			return nil
 		})
-		_s_rgcatidImpl := func(ptr interface{}) { o.CategoryIDsImplemented = *ptr.(*[]*comcat.CategoryID) }
+		_s_rgcatidImpl := func(ptr any) {
+			switch ptr := ptr.(type) {
+			case *[]*comcat.CategoryID:
+				if ptr == nil {
+					o.CategoryIDsImplemented = nil
+				} else {
+					o.CategoryIDsImplemented = *ptr
+				}
+			default:
+				w.SetErr(fmt.Errorf("invalid pointer type %T for field o.CategoryIDsImplemented", ptr))
+			}
+		}
 		if err := w.ReadPointer(&o.CategoryIDsImplemented, _s_rgcatidImpl, _ptr_rgcatidImpl); err != nil {
 			return err
 		}
@@ -2381,7 +2442,18 @@ func (o *xxx_RemoteIsClassOfCategoriesOperation) UnmarshalNDRRequest(ctx context
 			}
 			return nil
 		})
-		_s_rgcatidReq := func(ptr interface{}) { o.CategoryIDsRequired = *ptr.(*[]*comcat.CategoryID) }
+		_s_rgcatidReq := func(ptr any) {
+			switch ptr := ptr.(type) {
+			case *[]*comcat.CategoryID:
+				if ptr == nil {
+					o.CategoryIDsRequired = nil
+				} else {
+					o.CategoryIDsRequired = *ptr
+				}
+			default:
+				w.SetErr(fmt.Errorf("invalid pointer type %T for field o.CategoryIDsRequired", ptr))
+			}
+		}
 		if err := w.ReadPointer(&o.CategoryIDsRequired, _s_rgcatidReq, _ptr_rgcatidReq); err != nil {
 			return err
 		}
@@ -2726,7 +2798,18 @@ func (o *xxx_EnumImplementedCategoriesOfClassOperation) UnmarshalNDRResponse(ctx
 			}
 			return nil
 		})
-		_s_ppenumCatid := func(ptr interface{}) { o.CategoryID = *ptr.(**comcat.IEnumCategoryID) }
+		_s_ppenumCatid := func(ptr any) {
+			switch ptr := ptr.(type) {
+			case **comcat.IEnumCategoryID:
+				if ptr == nil {
+					o.CategoryID = nil
+				} else {
+					o.CategoryID = *ptr
+				}
+			default:
+				w.SetErr(fmt.Errorf("invalid pointer type %T for field o.CategoryID", ptr))
+			}
+		}
 		if err := w.ReadPointer(&o.CategoryID, _s_ppenumCatid, _ptr_ppenumCatid); err != nil {
 			return err
 		}
@@ -3009,7 +3092,18 @@ func (o *xxx_EnumRequiredCategoriesOfClassOperation) UnmarshalNDRResponse(ctx co
 			}
 			return nil
 		})
-		_s_ppenumCatid := func(ptr interface{}) { o.CategoryID = *ptr.(**comcat.IEnumCategoryID) }
+		_s_ppenumCatid := func(ptr any) {
+			switch ptr := ptr.(type) {
+			case **comcat.IEnumCategoryID:
+				if ptr == nil {
+					o.CategoryID = nil
+				} else {
+					o.CategoryID = *ptr
+				}
+			default:
+				w.SetErr(fmt.Errorf("invalid pointer type %T for field o.CategoryID", ptr))
+			}
+		}
 		if err := w.ReadPointer(&o.CategoryID, _s_ppenumCatid, _ptr_ppenumCatid); err != nil {
 			return err
 		}

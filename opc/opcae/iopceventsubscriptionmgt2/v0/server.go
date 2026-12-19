@@ -4,25 +4,10 @@ package iopceventsubscriptionmgt2
 
 import (
 	"context"
-	"fmt"
-	"strings"
-	"unicode/utf16"
 
-	dcerpc "github.com/oiweiwei/go-msrpc/dcerpc"
-	uuid "github.com/oiweiwei/go-msrpc/midl/uuid"
-	ndr "github.com/oiweiwei/go-msrpc/ndr"
+	"github.com/oiweiwei/go-msrpc/dcerpc"
+	"github.com/oiweiwei/go-msrpc/ndr"
 	iopceventsubscriptionmgt "github.com/oiweiwei/go-opcda/opc/opcae/iopceventsubscriptionmgt/v0"
-)
-
-var (
-	_ = context.Background
-	_ = fmt.Errorf
-	_ = utf16.Encode
-	_ = strings.TrimPrefix
-	_ = ndr.ZeroString
-	_ = (*uuid.UUID)(nil)
-	_ = (*dcerpc.SyntaxID)(nil)
-	_ = iopceventsubscriptionmgt.GoPackage
 )
 
 // IOPCEventSubscriptionMgt2 server interface.

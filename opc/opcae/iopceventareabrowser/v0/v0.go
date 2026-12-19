@@ -5,30 +5,14 @@ package iopceventareabrowser
 import (
 	"context"
 	"fmt"
-	"strings"
-	"unicode/utf16"
 
-	dcerpc "github.com/oiweiwei/go-msrpc/dcerpc"
-	uuid "github.com/oiweiwei/go-msrpc/midl/uuid"
-	dcom "github.com/oiweiwei/go-msrpc/msrpc/dcom"
+	"github.com/oiweiwei/go-msrpc/dcerpc"
+	"github.com/oiweiwei/go-msrpc/midl/uuid"
+	"github.com/oiweiwei/go-msrpc/msrpc/dcom"
 	iunknown "github.com/oiweiwei/go-msrpc/msrpc/dcom/iunknown/v0"
-	urlmon "github.com/oiweiwei/go-msrpc/msrpc/dcom/urlmon"
-	ndr "github.com/oiweiwei/go-msrpc/ndr"
-	opcae "github.com/oiweiwei/go-opcda/opc/opcae"
-)
-
-var (
-	_ = context.Background
-	_ = fmt.Errorf
-	_ = utf16.Encode
-	_ = strings.TrimPrefix
-	_ = ndr.ZeroString
-	_ = (*uuid.UUID)(nil)
-	_ = (*dcerpc.SyntaxID)(nil)
-	_ = dcom.GoPackage
-	_ = iunknown.GoPackage
-	_ = opcae.GoPackage
-	_ = urlmon.GoPackage
+	"github.com/oiweiwei/go-msrpc/msrpc/dcom/urlmon"
+	"github.com/oiweiwei/go-msrpc/ndr"
+	"github.com/oiweiwei/go-opcda/opc/opcae"
 )
 
 var (
@@ -622,7 +606,18 @@ func (o *xxx_BrowseOPCAreasOperation) UnmarshalNDRResponse(ctx context.Context, 
 			}
 			return nil
 		})
-		_s_ppIEnumString := func(ptr interface{}) { o.IEnumString = *ptr.(**urlmon.EnumString) }
+		_s_ppIEnumString := func(ptr any) {
+			switch ptr := ptr.(type) {
+			case **urlmon.EnumString:
+				if ptr == nil {
+					o.IEnumString = nil
+				} else {
+					o.IEnumString = *ptr
+				}
+			default:
+				w.SetErr(fmt.Errorf("invalid pointer type %T for field o.IEnumString", ptr))
+			}
+		}
 		if err := w.ReadPointer(&o.IEnumString, _s_ppIEnumString, _ptr_ppIEnumString); err != nil {
 			return err
 		}
@@ -888,7 +883,18 @@ func (o *xxx_GetQualifiedAreaNameOperation) UnmarshalNDRResponse(ctx context.Con
 			}
 			return nil
 		})
-		_s_pszQualifiedAreaName := func(ptr interface{}) { o.QualifiedAreaName = *ptr.(*string) }
+		_s_pszQualifiedAreaName := func(ptr any) {
+			switch ptr := ptr.(type) {
+			case *string:
+				if ptr == nil {
+					o.QualifiedAreaName = ""
+				} else {
+					o.QualifiedAreaName = *ptr
+				}
+			default:
+				w.SetErr(fmt.Errorf("invalid pointer type %T for field o.QualifiedAreaName", ptr))
+			}
+		}
 		if err := w.ReadPointer(&o.QualifiedAreaName, _s_pszQualifiedAreaName, _ptr_pszQualifiedAreaName); err != nil {
 			return err
 		}
@@ -1153,7 +1159,18 @@ func (o *xxx_GetQualifiedSourceNameOperation) UnmarshalNDRResponse(ctx context.C
 			}
 			return nil
 		})
-		_s_pszQualifiedSourceName := func(ptr interface{}) { o.QualifiedSourceName = *ptr.(*string) }
+		_s_pszQualifiedSourceName := func(ptr any) {
+			switch ptr := ptr.(type) {
+			case *string:
+				if ptr == nil {
+					o.QualifiedSourceName = ""
+				} else {
+					o.QualifiedSourceName = *ptr
+				}
+			default:
+				w.SetErr(fmt.Errorf("invalid pointer type %T for field o.QualifiedSourceName", ptr))
+			}
+		}
 		if err := w.ReadPointer(&o.QualifiedSourceName, _s_pszQualifiedSourceName, _ptr_pszQualifiedSourceName); err != nil {
 			return err
 		}

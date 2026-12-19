@@ -5,16 +5,12 @@ package opchda
 import (
 	"context"
 	"fmt"
-	"strings"
-	"unicode/utf16"
 
-	dcerpc "github.com/oiweiwei/go-msrpc/dcerpc"
-	uuid "github.com/oiweiwei/go-msrpc/midl/uuid"
-	dcom "github.com/oiweiwei/go-msrpc/msrpc/dcom"
+	"github.com/oiweiwei/go-msrpc/dcerpc"
+	"github.com/oiweiwei/go-msrpc/msrpc/dcom"
 	dcom_client "github.com/oiweiwei/go-msrpc/msrpc/dcom/client"
 	iremunknown "github.com/oiweiwei/go-msrpc/msrpc/dcom/iremunknown/v0"
 	iremunknown2 "github.com/oiweiwei/go-msrpc/msrpc/dcom/iremunknown2/v0"
-	ndr "github.com/oiweiwei/go-msrpc/ndr"
 	iopchda_asyncannotations "github.com/oiweiwei/go-opcda/opc/opchda/iopchda_asyncannotations/v0"
 	iopchda_asyncread "github.com/oiweiwei/go-opcda/opc/opchda/iopchda_asyncread/v0"
 	iopchda_asyncupdate "github.com/oiweiwei/go-opcda/opc/opchda/iopchda_asyncupdate/v0"
@@ -25,30 +21,6 @@ import (
 	iopchda_syncannotations "github.com/oiweiwei/go-opcda/opc/opchda/iopchda_syncannotations/v0"
 	iopchda_syncread "github.com/oiweiwei/go-opcda/opc/opchda/iopchda_syncread/v0"
 	iopchda_syncupdate "github.com/oiweiwei/go-opcda/opc/opchda/iopchda_syncupdate/v0"
-)
-
-var (
-	_ = context.Background
-	_ = fmt.Errorf
-	_ = utf16.Encode
-	_ = strings.TrimPrefix
-	_ = ndr.ZeroString
-	_ = (*uuid.UUID)(nil)
-	_ = (*dcerpc.SyntaxID)(nil)
-	_ = dcom_client.GoPackage
-	_ = dcom.GoPackage
-	_ = iremunknown.GoPackage
-	_ = iremunknown2.GoPackage
-	_ = iopchda_browser.GoPackage
-	_ = iopchda_server.GoPackage
-	_ = iopchda_syncread.GoPackage
-	_ = iopchda_syncupdate.GoPackage
-	_ = iopchda_syncannotations.GoPackage
-	_ = iopchda_asyncread.GoPackage
-	_ = iopchda_asyncupdate.GoPackage
-	_ = iopchda_asyncannotations.GoPackage
-	_ = iopchda_playback.GoPackage
-	_ = iopchda_datacallback.GoPackage
 )
 
 var (

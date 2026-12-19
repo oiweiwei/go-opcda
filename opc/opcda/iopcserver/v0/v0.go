@@ -5,28 +5,13 @@ package iopcserver
 import (
 	"context"
 	"fmt"
-	"strings"
-	"unicode/utf16"
 
-	dcerpc "github.com/oiweiwei/go-msrpc/dcerpc"
-	uuid "github.com/oiweiwei/go-msrpc/midl/uuid"
-	dcom "github.com/oiweiwei/go-msrpc/msrpc/dcom"
+	"github.com/oiweiwei/go-msrpc/dcerpc"
+	"github.com/oiweiwei/go-msrpc/midl/uuid"
+	"github.com/oiweiwei/go-msrpc/msrpc/dcom"
 	iunknown "github.com/oiweiwei/go-msrpc/msrpc/dcom/iunknown/v0"
-	ndr "github.com/oiweiwei/go-msrpc/ndr"
-	opcda "github.com/oiweiwei/go-opcda/opc/opcda"
-)
-
-var (
-	_ = context.Background
-	_ = fmt.Errorf
-	_ = utf16.Encode
-	_ = strings.TrimPrefix
-	_ = ndr.ZeroString
-	_ = (*uuid.UUID)(nil)
-	_ = (*dcerpc.SyntaxID)(nil)
-	_ = dcom.GoPackage
-	_ = iunknown.GoPackage
-	_ = opcda.GoPackage
+	"github.com/oiweiwei/go-msrpc/ndr"
+	"github.com/oiweiwei/go-opcda/opc/opcda"
 )
 
 var (
@@ -461,9 +446,20 @@ func (o *xxx_AddGroupOperation) UnmarshalNDRRequest(ctx context.Context, w ndr.R
 			}
 			return nil
 		})
-		_s_pTimeBias := func(ptr interface{}) { o.TimeBias = *ptr.(*int32) }
+		_s_pTimeBias := func(ptr any) {
+			switch ptr := ptr.(type) {
+			case *int32:
+				if ptr == nil {
+					o.TimeBias = int32(0)
+				} else {
+					o.TimeBias = *ptr
+				}
+			default:
+				w.SetErr(fmt.Errorf("invalid pointer type %T for field o.TimeBias", ptr))
+			}
+		}
 		_m_pTimeBias := func() { o.NullMask |= AddGroupNullMaskTimeBias }
-		if err := w.ReadPointerWithHook(&o.TimeBias, ndr.PointerHook{_s_pTimeBias, _m_pTimeBias}, _ptr_pTimeBias); err != nil {
+		if err := w.ReadPointerWithHook(&o.TimeBias, ndr.PointerHook{OnSet: _s_pTimeBias, OnNull: _m_pTimeBias}, _ptr_pTimeBias); err != nil {
 			return err
 		}
 		if err := w.ReadDeferred(); err != nil {
@@ -478,9 +474,20 @@ func (o *xxx_AddGroupOperation) UnmarshalNDRRequest(ctx context.Context, w ndr.R
 			}
 			return nil
 		})
-		_s_pPercentDeadband := func(ptr interface{}) { o.PercentDeadband = *ptr.(*float32) }
+		_s_pPercentDeadband := func(ptr any) {
+			switch ptr := ptr.(type) {
+			case *float32:
+				if ptr == nil {
+					o.PercentDeadband = float32(0)
+				} else {
+					o.PercentDeadband = *ptr
+				}
+			default:
+				w.SetErr(fmt.Errorf("invalid pointer type %T for field o.PercentDeadband", ptr))
+			}
+		}
 		_m_pPercentDeadband := func() { o.NullMask |= AddGroupNullMaskPercentDeadband }
-		if err := w.ReadPointerWithHook(&o.PercentDeadband, ndr.PointerHook{_s_pPercentDeadband, _m_pPercentDeadband}, _ptr_pPercentDeadband); err != nil {
+		if err := w.ReadPointerWithHook(&o.PercentDeadband, ndr.PointerHook{OnSet: _s_pPercentDeadband, OnNull: _m_pPercentDeadband}, _ptr_pPercentDeadband); err != nil {
 			return err
 		}
 		if err := w.ReadDeferred(); err != nil {
@@ -617,7 +624,18 @@ func (o *xxx_AddGroupOperation) UnmarshalNDRResponse(ctx context.Context, w ndr.
 			}
 			return nil
 		})
-		_s_ppUnk := func(ptr interface{}) { o.Unknown = *ptr.(**dcom.Unknown) }
+		_s_ppUnk := func(ptr any) {
+			switch ptr := ptr.(type) {
+			case **dcom.Unknown:
+				if ptr == nil {
+					o.Unknown = nil
+				} else {
+					o.Unknown = *ptr
+				}
+			default:
+				w.SetErr(fmt.Errorf("invalid pointer type %T for field o.Unknown", ptr))
+			}
+		}
 		if err := w.ReadPointer(&o.Unknown, _s_ppUnk, _ptr_ppUnk); err != nil {
 			return err
 		}
@@ -930,7 +948,18 @@ func (o *xxx_GetErrorStringOperation) UnmarshalNDRResponse(ctx context.Context, 
 			}
 			return nil
 		})
-		_s_ppString := func(ptr interface{}) { o.String = *ptr.(*string) }
+		_s_ppString := func(ptr any) {
+			switch ptr := ptr.(type) {
+			case *string:
+				if ptr == nil {
+					o.String = ""
+				} else {
+					o.String = *ptr
+				}
+			default:
+				w.SetErr(fmt.Errorf("invalid pointer type %T for field o.String", ptr))
+			}
+		}
 		if err := w.ReadPointer(&o.String, _s_ppString, _ptr_ppString); err != nil {
 			return err
 		}
@@ -1225,7 +1254,18 @@ func (o *xxx_GetGroupByNameOperation) UnmarshalNDRResponse(ctx context.Context, 
 			}
 			return nil
 		})
-		_s_ppUnk := func(ptr interface{}) { o.Unknown = *ptr.(**dcom.Unknown) }
+		_s_ppUnk := func(ptr any) {
+			switch ptr := ptr.(type) {
+			case **dcom.Unknown:
+				if ptr == nil {
+					o.Unknown = nil
+				} else {
+					o.Unknown = *ptr
+				}
+			default:
+				w.SetErr(fmt.Errorf("invalid pointer type %T for field o.Unknown", ptr))
+			}
+		}
 		if err := w.ReadPointer(&o.Unknown, _s_ppUnk, _ptr_ppUnk); err != nil {
 			return err
 		}
@@ -1485,7 +1525,18 @@ func (o *xxx_GetStatusOperation) UnmarshalNDRResponse(ctx context.Context, w ndr
 			}
 			return nil
 		})
-		_s_ppServerStatus := func(ptr interface{}) { o.ServerStatus = *ptr.(**opcda.ServerStatus) }
+		_s_ppServerStatus := func(ptr any) {
+			switch ptr := ptr.(type) {
+			case **opcda.ServerStatus:
+				if ptr == nil {
+					o.ServerStatus = nil
+				} else {
+					o.ServerStatus = *ptr
+				}
+			default:
+				w.SetErr(fmt.Errorf("invalid pointer type %T for field o.ServerStatus", ptr))
+			}
+		}
 		if err := w.ReadPointer(&o.ServerStatus, _s_ppServerStatus, _ptr_ppServerStatus); err != nil {
 			return err
 		}
@@ -2020,7 +2071,18 @@ func (o *xxx_CreateGroupEnumeratorOperation) UnmarshalNDRResponse(ctx context.Co
 			}
 			return nil
 		})
-		_s_ppUnk := func(ptr interface{}) { o.Unknown = *ptr.(**dcom.Unknown) }
+		_s_ppUnk := func(ptr any) {
+			switch ptr := ptr.(type) {
+			case **dcom.Unknown:
+				if ptr == nil {
+					o.Unknown = nil
+				} else {
+					o.Unknown = *ptr
+				}
+			default:
+				w.SetErr(fmt.Errorf("invalid pointer type %T for field o.Unknown", ptr))
+			}
+		}
 		if err := w.ReadPointer(&o.Unknown, _s_ppUnk, _ptr_ppUnk); err != nil {
 			return err
 		}
